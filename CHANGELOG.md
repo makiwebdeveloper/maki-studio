@@ -10,6 +10,10 @@ do meio (0.**3**.0).
 
 ## [Não lançado]
 
+### Adicionado
+
+- **Atalho para o escritório no macOS.** O Maki Studio Web inicia o servidor local e abre o escritório no navegador padrão com um clique. O servidor iniciado pelo atalho encerra 30 segundos após a última aba do escritório desconectar.
+
 ## [1.0.11] - 2026-12-16
 
 ### Adicionado

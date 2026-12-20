@@ -23,14 +23,21 @@ export class Hub {
   private readonly pingMs: number;
   /** Quem pode responder pelo escritório; padrão: Host local. A porta remota (http/remote.ts) troca a regra. */
   private readonly canAnswer: (req: IncomingMessage) => boolean;
+  private readonly onClientCountChange?: (count: number) => void;
 
   constructor(
     private readonly office: Office,
-    opts: { throttleMs?: number; pingMs?: number; canAnswer?: (req: IncomingMessage) => boolean } = {},
+    opts: {
+      throttleMs?: number;
+      pingMs?: number;
+      canAnswer?: (req: IncomingMessage) => boolean;
+      onClientCountChange?: (count: number) => void;
+    } = {},
   ) {
     this.throttleMs = opts.throttleMs ?? 200;
     this.pingMs = opts.pingMs ?? 15_000;
     this.canAnswer = opts.canAnswer ?? ((req) => isLoopbackHost(req.headers.host));
+    this.onClientCountChange = opts.onClientCountChange;
   }
 
   start(): void {
@@ -93,7 +100,8 @@ export class Hub {
     res.write(frame('feed', this.office.recentFeed(50)));
     this.clients.add(res);
     if (this.canAnswer(req)) this.local.add(res);
-    const drop = () => this.clients.delete(res);
+    this.onClientCountChange?.(this.clients.size);
+    const drop = () => this.dropClient(res);
     req.on('close', drop);
     res.on('close', drop);
     res.on('error', drop);
@@ -147,16 +155,20 @@ export class Hub {
   private writeAll(chunk: string): void {
     for (const c of this.clients) {
       if (c.destroyed || c.writableEnded) {
-        this.clients.delete(c);
+        this.dropClient(c);
         continue;
       }
       if (c.writableLength > MAX_BUFFERED) {
-        this.clients.delete(c);
+        this.dropClient(c);
         c.destroy();
         continue;
       }
       c.write(chunk);
     }
+  }
+
+  private dropClient(client: ServerResponse): void {
+    if (this.clients.delete(client)) this.onClientCountChange?.(this.clients.size);
   }
 }
 

@@ -40,6 +40,7 @@ external calls.
 
 ## Contents
 
+- [One-click web launch on macOS](#one-click-web-launch-on-macos)
 - [What it looks like](#what-it-looks-like)
 - [Installation](#installation)
 - [How to use](#how-to-use)
@@ -165,6 +166,10 @@ npm start
 Open **http://localhost:4747**. For development, use `npm run dev` (server + Vite with hot reload).
 
 Now open Claude Code in any project and watch your agent arrive by elevator. 🎉
+
+### One-click web launch on macOS
+
+After installing the project dependencies, run `npm run web:launcher` once. Move `dist/Maki Studio Web.app` to Applications or drag it to the Dock. Opening the shortcut starts the local server if needed and opens the office in your default browser. It uses this checkout's production build, so keep the checkout in place. A server started by the shortcut exits 30 seconds after the last office tab disconnects. Reopening the office during that time cancels the shutdown.
 
 ### 3. Install the Habblaud mod in Claude Code (recommended)
 

@@ -78,6 +78,14 @@ import { groupProjects } from '../shared/projects';
 
 const config = loadConfig();
 const startedAt = Date.now();
+const stopWithoutTabs = process.env.HABBLAUD_WEB_LAUNCHER === '1' && !config.dev && !config.remote && !config.inDocker;
+let tabIdleTimer: ReturnType<typeof setTimeout> | undefined;
+
+function updateTabIdleTimer(clientCount: number): void {
+  clearTimeout(tabIdleTimer);
+  // A pausa dá tempo para o navegador abrir ou recarregar a página.
+  tabIdleTimer = clientCount === 0 ? setTimeout(() => shutdown('web idle'), 30_000).unref() : undefined;
+}
 
 // Nome antigo (CodeTown, até a 0.3.2): leva ~/.codetown para ~/.habblaud antes de ler qualquer estado e avisa
 // das variáveis CODETOWN_* que não valem mais. No Docker, quem migra é o docker:up.
@@ -197,6 +205,7 @@ late.agents = agents;
 // Página que pode responder pelo escritório: Host local na porta local; na remota, só com permissions liberado.
 const hub = new Hub(office, {
   canAnswer: (req) => (isRemoteRequest(req) ? !!config.remote?.allow.has('permissions') : isLoopbackHost(req.headers.host)),
+  onClientCountChange: stopWithoutTabs ? updateTabIdleTimer : undefined,
 });
 // "Meu dia": amostra o escritório a cada segundo e persiste em <dataDir>/stats/ (ver history/daystats.ts).
 const stats = new DayStatsService({ dir: join(config.dataDir, 'stats'), snapshot: () => hub.current() });
@@ -609,6 +618,7 @@ if (config.remote) {
 }
 
 server.listen(config.port, config.host, () => {
+  if (stopWithoutTabs) updateTabIdleTimer(hub.size);
   const host = config.host === '0.0.0.0' || config.host === '::' ? 'localhost' : config.host;
   log.info(tr('🏢 Habblaud {0}{1}{2} em http://{3}:{4}', [config.version, config.dev ? ' (dev)' : '', config.inDocker ? ' (docker)' : '', host, config.port]));
   const list = accounts.entries();
@@ -697,6 +707,7 @@ function shutdown(signal: string): void {
   if (shuttingDown) return;
   shuttingDown = true;
   log.info(tr('Encerrando ({0})…', [signal]));
+  clearTimeout(tabIdleTimer);
   clearInterval(ticker);
   stats.stop();
   agents.stop();
