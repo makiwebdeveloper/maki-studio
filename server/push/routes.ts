@@ -1,6 +1,7 @@
 // Rotas /api/push/*. Nenhuma lê `req.headers.host`: a trava da porta chega pronta em `allowed`, calculada por
 // http/app.ts com a mesma regra das outras rotas (Host local na porta local; na remota, o login que o gate conferiu).
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { APP_NAME } from '../../shared/brand';
 import { tr } from '../../shared/i18n';
 import { HttpError, readJson, sendJson } from '../http/app';
 import { pushReason } from './sender';
@@ -120,7 +121,7 @@ export function createPushRoutes(push: PushService): (req: IncomingMessage, res:
             res.setHeader('Retry-After', String(wait));
             throw new HttpError(429, tr('espere {0} s antes de outro teste', [wait]));
           }
-          const r = await push.test(endpoint, { title: 'Habblaud', body: tr('Teste de notificação.') });
+          const r = await push.test(endpoint, { title: APP_NAME, body: tr('Teste de notificação.') });
           if (r.status === 404) throw new HttpError(404, tr('este aparelho não está inscrito'));
           // `r.error` traz até 300 octetos do corpo da resposta do servidor de push, que é texto de terceiros: o
           // mesmo crivo do log (`pushReason`, lista branca) vale aqui, porque o destino é uma tela nossa. O corpo

@@ -1,6 +1,6 @@
 # Novidades
 
-O que entrou em cada versão do Habblaud. Cada versão tem a sua seção aqui, e o texto dela vira as notas da
+O que entrou em cada versão do Maki Studio. Cada versão tem a sua seção aqui, e o texto dela vira as notas da
 [release no GitHub](https://github.com/marmottajr/habblaud/releases) (`npm run release`), que o Habblaud abre em
 **Configurações › Sobre › Ver o que mudou**.
 
@@ -9,6 +9,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 do meio (0.**3**.0).
 
 ## [Não lançado]
+
+### Alterado
+
+- **Maki Studio.** O escritório, as notificações, o app na tela de início e a documentação adotam a marca do fork.
 
 ### Adicionado
 

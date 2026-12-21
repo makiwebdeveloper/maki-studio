@@ -213,7 +213,7 @@ export function decisionOutput(result) {
   if (result.behavior === 'allow') return { hookSpecificOutput: { hookEventName: 'PermissionRequest', decision: { behavior: 'allow' } } };
   if (result.behavior === 'deny') {
     const reason = typeof result.message === 'string' && result.message.trim() ? result.message.trim().slice(0, 1_000) : '';
-    const message = reason ? `Recusado pelo usuário no Habblaud: ${reason}` : 'Recusado pelo usuário no Habblaud.';
+    const message = reason ? `Recusado pelo usuário no Maki Studio: ${reason}` : 'Recusado pelo usuário no Maki Studio.';
     return { hookSpecificOutput: { hookEventName: 'PermissionRequest', decision: { behavior: 'deny', message } } };
   }
   return undefined;
@@ -339,7 +339,7 @@ export function readRateLimits(bin, codexHome, env = process.env, timeoutMs = US
         }
       }
     });
-    send({ id: 1, method: 'initialize', params: { clientInfo: { name: 'habblaud', title: 'Habblaud', version: '1' } } });
+    send({ id: 1, method: 'initialize', params: { clientInfo: { name: 'habblaud', title: 'Maki Studio', version: '1' } } });
   });
 }
 
@@ -350,7 +350,7 @@ export async function refreshUsage(codexHome, env = process.env, read = readRate
     if (!rateLimits) return undefined;
     const body = { account: accountOf(codexHome), codexHome, rateLimits };
     const sent = await call(`http://127.0.0.1:${readConfig(env).port}`, 'POST', '/api/codex/usage', body, EVENT_TIMEOUT_MS, readKey(env));
-    debug(`uso: ${sent ? `${sent.status} ${JSON.stringify(sent.json ?? null)}` : 'Habblaud fora do ar'}`);
+    debug(`uso: ${sent ? `${sent.status} ${JSON.stringify(sent.json ?? null)}` : 'Maki Studio fora do ar'}`);
     return sent?.status === 200 ? body : undefined;
   } catch (err) {
     debug(`uso: ${err?.message ?? err}`);
@@ -480,7 +480,7 @@ export async function run(env = process.env, stdinText, onUsage) {
     const account = accountOf(codexHome);
     const base = `http://127.0.0.1:${cfg.port}`;
     const sent = await call(base, 'POST', '/api/codex/events', eventBody(input, account, codexHome, launcherOf(env)), event === 'SessionEnd' ? SESSION_END_TIMEOUT_MS : EVENT_TIMEOUT_MS, key);
-    debug(`${event}: ${sent ? `${sent.status} ${JSON.stringify(sent.json ?? null)}${sent.proven ? ' (provado)' : ''}` : 'Habblaud fora do ar'}`);
+    debug(`${event}: ${sent ? `${sent.status} ${JSON.stringify(sent.json ?? null)}${sent.proven ? ' (provado)' : ''}` : 'Maki Studio fora do ar'}`);
     if (onUsage && sent?.status === 200 && USAGE_EVENTS.has(event) && isMainSession(input) && usageDue(codexHome, env)) {
       markUsage(codexHome, env);
       onUsage(codexHome);
@@ -491,7 +491,7 @@ export async function run(env = process.env, stdinText, onUsage) {
     // Sem a chave, ou o evento respondido sem a prova do servidor: não dá para saber se é o Habblaud desta máquina
     // (pode ser quem ocupou a porta). Nunca decide; nem registra (o cartão ficaria sem ninguém para ouvir a resposta).
     if (!key || !sent.proven) {
-      debug(key ? 'resposta sem a prova do Habblaud: vale o terminal' : `sem a chave em ~/.habblaud/${KEY_FILE}: vale o terminal`);
+      debug(key ? 'resposta sem a prova do Maki Studio: vale o terminal' : `sem a chave em ~/.habblaud/${KEY_FILE}: vale o terminal`);
       return undefined;
     }
 
@@ -499,7 +499,7 @@ export async function run(env = process.env, stdinText, onUsage) {
     const deadline = startedAt + cfg.waitMs;
     const reg = await call(base, 'POST', '/api/permissions', permissionBody(input, account, codexHome, Math.max(0, deadline - Date.now())), REGISTER_TIMEOUT_MS, key);
     if (!reg || reg.status !== 201 || !reg.proven || typeof reg.json?.id !== 'string') {
-      debug(`sem desvio (${reg ? `${reg.status} ${JSON.stringify(reg.json ?? null)}${reg.proven ? '' : ', sem prova'}` : 'Habblaud fora do ar'})`);
+      debug(`sem desvio (${reg ? `${reg.status} ${JSON.stringify(reg.json ?? null)}${reg.proven ? '' : ', sem prova'}` : 'Maki Studio fora do ar'})`);
       return undefined;
     }
     const id = encodeURIComponent(reg.json.id);

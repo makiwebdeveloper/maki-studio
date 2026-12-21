@@ -2,13 +2,14 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { build } from 'esbuild';
+import { APP_NAME } from '../shared/brand';
 import { tr } from '../shared/i18n';
 
 if (process.platform !== 'darwin') throw new Error(tr('O atalho do escritório é compatível apenas com macOS.'));
 
 const root = join(import.meta.dirname, '..');
 const output = join(root, 'dist');
-const product = 'Maki Studio Web';
+const product = `${APP_NAME} Web`;
 const bundle = join(output, `${product}.app`);
 await mkdir(output, { recursive: true });
 const staging = await mkdtemp(join(output, '.web-launcher-'));

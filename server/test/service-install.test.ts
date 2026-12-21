@@ -35,7 +35,7 @@ describe('service-install.ts: buildUnit', () => {
       [
         '# habblaud: npm run service:install',
         '[Unit]',
-        'Description=Habblaud (escritório dos agentes) em http://localhost:4747',
+        'Description=Maki Studio (escritório dos agentes) em http://localhost:4747',
         'After=network.target',
         '',
         '[Service]',
@@ -56,7 +56,7 @@ describe('service-install.ts: buildUnit', () => {
   it('SVC-01: com --port a unit leva HABBLAUD_PORT e a porta na descrição', () => {
     const unit = buildUnit({ ...OPTS, port: 4851 });
     expect(unit).toContain('Environment="HABBLAUD_PORT=4851"\n');
-    expect(unit).toContain('Description=Habblaud (escritório dos agentes) em http://localhost:4851\n');
+    expect(unit).toContain('Description=Maki Studio (escritório dos agentes) em http://localhost:4851\n');
     expect(buildUnit(OPTS)).not.toContain('HABBLAUD_PORT');
   });
 

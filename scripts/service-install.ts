@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { homedir, userInfo } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { APP_NAME } from '../shared/brand';
 import { tr } from '../shared/i18n';
 import { tildify } from './statusline-install';
 
@@ -64,7 +65,7 @@ export function buildUnit(o: UnitOptions): string {
   return [
     MARK,
     '[Unit]',
-    `Description=Habblaud (escritório dos agentes) em http://localhost:${o.port ?? DEFAULT_PORT}`,
+    `Description=${APP_NAME} (escritório dos agentes) em http://localhost:${o.port ?? DEFAULT_PORT}`,
     'After=network.target',
     '',
     '[Service]',

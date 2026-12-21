@@ -60,7 +60,7 @@ describe('codex-install.ts (funções puras)', () => {
     expect(handlerFor('PreToolUse', CMD, 25)).toEqual({ type: 'command', command: CMD, async: true, timeout: 5 });
     expect(handlerFor('SessionEnd', CMD, 25)).toEqual({ type: 'command', command: CMD, timeout: 1 });
     expect(handlerFor('PermissionRequest', CMD, 25)).toEqual({ type: 'command', command: CMD, timeout: 35, statusMessage: STATUS_MESSAGE });
-    expect(STATUS_MESSAGE).toBe('Aguardando resposta no Habblaud…');
+    expect(STATUS_MESSAGE).toBe('Aguardando resposta no Maki Studio…');
     expect(isOurHandler({ command: CMD })).toBe(true);
     expect(isOurHandler({ command: 'node "C:\\x\\habblaud-codex\\hook.mjs"' })).toBe(true);
     expect(isOurHandler({ command: 'orca-hook perm' })).toBe(false);
@@ -114,7 +114,7 @@ describe('codex-install.ts (funções puras)', () => {
   it('uninstall: tira só os handlers do Habblaud; de volta ao original; avisa quando um grupo alheio muda de posição', () => {
     const p = planInstall(ORCA, CMD, 25);
     if (p.action !== 'install') throw new Error('esperado install');
-    expect(planUninstall(p.file)).toEqual({ action: 'uninstall', file: ORCA, message: 'hooks do Habblaud removidos', shifted: [] });
+    expect(planUninstall(p.file)).toEqual({ action: 'uninstall', file: ORCA, message: 'hooks do Maki Studio removidos', shifted: [] });
     const withLater = JSON.parse(JSON.stringify(p.file));
     withLater.hooks.Stop.push({ hooks: [{ type: 'command', command: 'orca-hook depois' }] });
     const u = planUninstall(withLater);
@@ -340,7 +340,7 @@ describe('codex-install.ts (arquivos, HOME falso)', () => {
     expect(existsSync(join(home, '.claude', 'hooks.json'))).toBe(false);
     expect(JSON.parse(readFileSync(join(home, '.habblaud', 'codex-hook.json'), 'utf8'))).toEqual({ port: 4851, permissionTimeoutS: 40 });
     const text = out.join('\n');
-    expect(text).toContain('abra o Codex e aprove os hooks do Habblaud em /hooks');
+    expect(text).toContain('abra o Codex e aprove os hooks do Maki Studio em /hooks');
     expect(text).not.toMatch(/trusted_hash/);
 
     out = [];
@@ -384,7 +384,7 @@ describe('codex-install.ts (arquivos, HOME falso)', () => {
     expect(await exec('install')).toBe(0);
     out = [];
     expect(await exec('install', { account: '.codex', waitS: 60 })).toBe(0);
-    expect(out.join('\n')).toContain('! .codex-trabalho: o Habblaud está lá com outra espera; rode npm run codex:install sem --conta para alinhar.');
+    expect(out.join('\n')).toContain('! .codex-trabalho: o Maki Studio está lá com outra espera; rode npm run codex:install sem --conta para alinhar.');
     out = [];
     expect(await exec('install', { waitS: 60 })).toBe(0);
     expect(out.join('\n')).not.toContain('outra espera');
@@ -501,20 +501,20 @@ describe('codex-install.ts (arquivos, HOME falso)', () => {
     expect(await exec('install', { account: '.codex' })).toBe(0);
     expect(read('.codex').hooks.Stop).toEqual(file.hooks.Stop);
     let text = out.join('\n');
-    expect(text).toContain('! .codex (~/.codex/hooks.json): mais de uma cópia do hook do Habblaud em Stop');
+    expect(text).toContain('! .codex (~/.codex/hooks.json): mais de uma cópia do hook do Maki Studio em Stop');
     expect(text).toContain('mudaria a posição do hook de outro app');
     expect(text).not.toContain('mudaram de posição');
     out = [];
     await exec('status', { account: '.codex' });
     text = out.join('\n');
-    expect(text).toContain('mais de uma cópia do hook do Habblaud em Stop');
+    expect(text).toContain('mais de uma cópia do hook do Maki Studio em Stop');
     expect(text).toContain('mudaria a posição do hook de outro app');
     expect(text).toMatch(/instalado em 9 de 9 eventos/);
     expect(text).not.toMatch(/diferente do esperado/);
     out = [];
     expect(await exec('install', { account: '.codex' })).toBe(0);
     expect(out.join('\n')).toContain('já instalado');
-    expect(out.join('\n')).toContain('mais de uma cópia do hook do Habblaud em Stop');
+    expect(out.join('\n')).toContain('mais de uma cópia do hook do Maki Studio em Stop');
   });
 
   it('cópia repetida que dá para tirar: o status manda rodar o install; o install tira sem pedir aprovação nova', async () => {
@@ -524,7 +524,7 @@ describe('codex-install.ts (arquivos, HOME falso)', () => {
     writeFileSync(join(home, '.codex', 'hooks.json'), `${JSON.stringify(c, null, 2)}\n`);
     out = [];
     await exec('status', { account: '.codex' });
-    expect(out.join('\n')).toContain('mais de uma cópia do hook do Habblaud em Stop; rode npm run codex:install para tirar as repetidas');
+    expect(out.join('\n')).toContain('mais de uma cópia do hook do Maki Studio em Stop; rode npm run codex:install para tirar as repetidas');
     out = [];
     expect(await exec('install', { account: '.codex' })).toBe(0);
     expect(read('.codex').hooks.Stop).toHaveLength(ORCA.hooks.Stop.length + 1);

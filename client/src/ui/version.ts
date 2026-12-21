@@ -7,6 +7,7 @@ import { h, setAttr, setHidden, setText, setTitle, setVariant } from './dom';
 import { formatDateTime, relativeTime } from './format';
 import { pixelIcon } from './icons';
 import { safeLocalStorage } from './prefs';
+import { APP_NAME } from '../../../shared/brand';
 import { tr } from '../../../shared/i18n';
 
 /** Última versão nova já avisada neste navegador (o aviso sai uma vez por versão). */
@@ -143,7 +144,7 @@ export class AboutGroup {
         'p',
         { class: 'ui-set__hint' },
         tr('Para atualizar, na pasta do Habblaud: '),
-        h('code', { class: 'ui-usage-setup__cmd', text: 'git pull' }),
+        h('code', { class: 'ui-usage-setup__cmd', text: 'git fetch upstream && git merge upstream/main' }),
         tr(' e de novo '),
         h('code', { class: 'ui-usage-setup__cmd', text: 'npm run docker:up' }),
         tr(' (sem Docker: '),
@@ -156,7 +157,7 @@ export class AboutGroup {
       'div',
       { class: 'ui-set-group ui-about', attrs: { id: 'ui-about' } },
       h('h3', { text: tr('Sobre'), tabIndex: -1 }),
-      h('div', { class: 'ui-about__head' }, h('span', { class: 'ui-about__name' }, 'Habblaud ', this.name), this.checkBtn),
+      h('div', { class: 'ui-about__head' }, h('span', { class: 'ui-about__name' }, APP_NAME + ' ', this.name), this.checkBtn),
       this.status,
       this.fresh,
       this.repo,

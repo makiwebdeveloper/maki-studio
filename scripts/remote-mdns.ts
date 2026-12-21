@@ -11,6 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readEnvValue } from '../server/remote/envfile';
 import { isValidName, primaryIp } from '../server/remote/tls';
+import { APP_NAME } from '../shared/brand';
 import { tr } from '../shared/i18n';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,7 +20,7 @@ const CHECK_MS = 20_000;
 /** Comando que anuncia `host` -> `ip` (undefined = sistema sem suporte). */
 export function mdnsCommand(platform: NodeJS.Platform, name: string, ip: string, port: number): { cmd: string; args: string[] } | undefined {
   const host = `${name}.local`;
-  if (platform === 'darwin') return { cmd: 'dns-sd', args: ['-P', `Habblaud (${name})`, '_https._tcp', 'local', String(port), host, ip] };
+  if (platform === 'darwin') return { cmd: 'dns-sd', args: ['-P', `${APP_NAME} (${name})`, '_https._tcp', 'local', String(port), host, ip] };
   if (platform === 'linux') return { cmd: 'avahi-publish', args: ['-a', '-R', host, ip] };
   return undefined;
 }

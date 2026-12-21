@@ -16,7 +16,7 @@ describe('describePlace: caminhos em palavras, nunca só o caminho cru', () => {
     expect(describePlace('/Users/adriano/.claude/estado.json', ctx)).toMatchObject({ zone: 'claude', label: 'no caderno interno do Claude Code (~/.claude)' });
     expect(describePlace('~/.claude-trabalho/projects/x.jsonl', ctx).zone).toBe('claude');
     expect(describePlace('/Users/adriano/.codex/config.toml', ctx).zone).toBe('codex');
-    expect(describePlace('/Users/adriano/.habblaud/timeline/a.jsonl', ctx)).toMatchObject({ zone: 'habblaud', label: 'nas anotações do Habblaud (~/.habblaud)' });
+    expect(describePlace('/Users/adriano/.habblaud/timeline/a.jsonl', ctx)).toMatchObject({ zone: 'habblaud', label: 'nas anotações do Maki Studio (~/.habblaud)' });
   });
 
   it('chaves e senhas, pastas do sistema, temporárias e da conta', () => {

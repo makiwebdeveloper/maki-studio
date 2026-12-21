@@ -1,6 +1,7 @@
 // Dados fictícios da caixa de mensagem para o modo demonstração (?mock=1 e o demo): os comandos de barra de uma
 // sessão e os arquivos de um projeto. Assim o menu de comandos e o `@` aparecem nas capturas sem sessão nem projeto
 // de verdade. As descrições dos comandos vêm em inglês, como o Claude Code as manda.
+import { tr } from '../i18n';
 import type { SessionCommand } from '../types';
 
 export const DEMO_COMMANDS: readonly SessionCommand[] = [
@@ -14,7 +15,7 @@ export const DEMO_COMMANDS: readonly SessionCommand[] = [
   { name: 'rename', description: 'Rename the current conversation', source: 'builtin' },
   { name: 'security-review', description: 'Complete a security review of the pending changes on the current branch', source: 'builtin' },
   { name: 'usage', description: 'Show session cost, plan usage, and activity stats', source: 'builtin' },
-  { name: 'habblaud', description: 'Resumo do escritório do Habblaud', source: 'plugin' },
+  { name: 'habblaud', description: tr('Resumo do escritório do Habblaud'), source: 'plugin' },
   { name: 'revisar-pr', description: 'Revisa o pull request aberto no branch atual', source: 'user' },
 ];
 

@@ -3717,12 +3717,13 @@ export const EN: Readonly<Record<string, string>> = {
   "ninguém precisa de você": "nobody needs you",
   "1 precisa de você": "1 needs you",
   "{0} precisam de você": "{0} need you",
-  "Habblaud {0} em {1}": "Habblaud {0} at {1}",
+  "Maki Studio {0} em {1}": "Maki Studio {0} at {1}",
   "{0} · {1} trabalhando · {2}": "{0} · {1} working · {2}",
   " · dá para responder pelo escritório": " · you can reply from the office",
-  "O Habblaud não respondeu em {0}. Para subir: npm run docker:up na pasta do Habblaud.": "Habblaud did not respond at {0}. To start it: npm run docker:up in the Habblaud folder.",
-  "O Habblaud em {0} está numa versão sem a rota do mod. Para atualizar: git pull e npm run docker:up na pasta do Habblaud.": "Habblaud at {0} is running a version without the mod endpoint. To update: git pull and npm run docker:up in the Habblaud folder.",
-  "Resumo do Habblaud: quantos agentes, quem trabalha e quem precisa de você": "Habblaud summary: agent counts, who is working and who needs you",
+  "O Maki Studio não respondeu em {0}. Para subir: npm run docker:up na pasta do Maki Studio.": "Maki Studio did not respond at {0}. To start it: npm run docker:up in the Maki Studio folder.",
+  "O Maki Studio em {0} está numa versão sem a rota do mod. Para atualizar: git pull e npm run docker:up na pasta do Maki Studio.": "Maki Studio at {0} is running a version without the mod endpoint. To update: git pull and npm run docker:up in the Maki Studio folder.",
+  "Resumo do escritório do Habblaud": "Maki Studio office summary",
+  "Resumo do Maki Studio: quantos agentes, quem trabalha e quem precisa de você": "Maki Studio summary: agent counts, who is working and who needs you",
 
   // chaves do PR
   "Favoritas": "Favorites",

@@ -5,7 +5,7 @@
 // servidor o entrega com `no-cache` (server/http/static.ts), que é o que um service worker precisa para se atualizar.
 
 /** Texto de reserva se o corpo do push vier vazio ou ilegível (um push sem notificação faz o iOS cancelar a inscrição). */
-const FALLBACK = { title: 'Habblaud', body: '', url: '/?app=1', tag: 'habblaud' };
+const FALLBACK = { title: 'Maki Studio', body: '', url: '/?app=1', tag: 'habblaud' };
 
 /** Só caminho da própria origem: nada com esquema, nada começando por `//`. */
 function safePath(url) {

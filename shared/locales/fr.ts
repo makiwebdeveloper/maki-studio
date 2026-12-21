@@ -3742,12 +3742,13 @@ export const FR: Readonly<Record<string, string>> = {
   "ninguém precisa de você": "personne n’a besoin de vous",
   "1 precisa de você": "1 a besoin de vous",
   "{0} precisam de você": "{0} ont besoin de vous",
-  "Habblaud {0} em {1}": "Habblaud {0} sur {1}",
+  "Maki Studio {0} em {1}": "Maki Studio {0} sur {1}",
   "{0} · {1} trabalhando · {2}": "{0} · {1} au travail · {2}",
   " · dá para responder pelo escritório": " · vous pouvez répondre depuis le bureau",
-  "O Habblaud não respondeu em {0}. Para subir: npm run docker:up na pasta do Habblaud.": "Habblaud ne répond pas sur {0}. Pour le démarrer : npm run docker:up dans le dossier Habblaud.",
-  "O Habblaud em {0} está numa versão sem a rota do mod. Para atualizar: git pull e npm run docker:up na pasta do Habblaud.": "Habblaud sur {0} utilise une version sans la route du mod. Pour le mettre à jour : git pull et npm run docker:up dans le dossier Habblaud.",
-  "Resumo do Habblaud: quantos agentes, quem trabalha e quem precisa de você": "Résumé de Habblaud : nombre d’agents, qui travaille et qui a besoin de vous",
+  "O Maki Studio não respondeu em {0}. Para subir: npm run docker:up na pasta do Maki Studio.": "Maki Studio ne répond pas sur {0}. Pour le démarrer : npm run docker:up dans le dossier Maki Studio.",
+  "O Maki Studio em {0} está numa versão sem a rota do mod. Para atualizar: git pull e npm run docker:up na pasta do Maki Studio.": "Maki Studio sur {0} utilise une version sans la route du mod. Pour le mettre à jour : git pull et npm run docker:up dans le dossier Maki Studio.",
+  "Resumo do escritório do Habblaud": "Résumé du bureau de Maki Studio",
+  "Resumo do Maki Studio: quantos agentes, quem trabalha e quem precisa de você": "Résumé de Maki Studio : nombre d’agents, qui travaille et qui a besoin de vous",
 
   // chaves do PR
   "Favoritas": "Favorites",

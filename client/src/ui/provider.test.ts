@@ -107,7 +107,7 @@ describe('ferramenta (Claude Code ou Codex)', () => {
     expect(CODEX_LIVE_HINT).toMatch(/app, do VS Code e da CLI fora do daemon/);
     expect(CODEX_LIVE_HINT).toMatch(/ligado ao daemon aprova por aqui sem eles/);
     expect(CODEX_LIVE_HINT).toContain('modo Node');
-    expect(CODEX_LIVE_HINT).toContain('terminal do Habblaud ligado');
+    expect(CODEX_LIVE_HINT).toContain('terminal do Maki Studio ligado');
     expect(CODEX_LIVE_HINT).toMatch(/no Docker, vale o hook/);
   });
 

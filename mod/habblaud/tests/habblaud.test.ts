@@ -225,7 +225,7 @@ describe('/habblaud', () => {
     expect(w.fetches).toEqual([SUMMARY_URL])
     expect(out.text).toBe(
       [
-        'Habblaud 0.3.0 em http://localhost:4850',
+        'Maki Studio 0.3.0 em http://localhost:4850',
         '7 agentes · 3 trabalhando · 2 precisam de você',
         '✋ Valentina (loja-virtual): aprovar uma permissão · dá para responder pelo escritório',
         '✋ Elias (app-mobile): responder no terminal',
@@ -236,19 +236,19 @@ describe('/habblaud', () => {
   test('no ar e ninguém esperando', async ($, on) => {
     world(on, { answer: () => summary([], { agents: 1, working: 0 }) })
     const out = await $.command.run(RUN)
-    expect(out.text).toBe('Habblaud 0.3.0 em http://localhost:4850\n1 agente · 0 trabalhando · ninguém precisa de você')
+    expect(out.text).toBe('Maki Studio 0.3.0 em http://localhost:4850\n1 agente · 0 trabalhando · ninguém precisa de você')
   })
 
   test('fora do ar: diz como subir', async ($, on) => {
     world(on, { answer: () => 'offline' })
     const out = await $.command.run(RUN)
-    expect(out.text).toBe('O Habblaud não respondeu em http://localhost:4850. Para subir: npm run docker:up na pasta do Habblaud.')
+    expect(out.text).toBe('O Maki Studio não respondeu em http://localhost:4850. Para subir: npm run docker:up na pasta do Maki Studio.')
   })
 
   test('Habblaud de antes do mod (404 "rota desconhecida"): pede para atualizar', async ($, on) => {
     world(on, { env: { HOME: '/home/fulano' }, answer: () => ({ status: 404, text: '{"error":"rota desconhecida"}' }) })
     const out = await $.command.run(RUN)
-    expect(out.text).toMatch(/^O Habblaud em http:\/\/localhost:4747 está numa versão sem a rota do mod/)
+    expect(out.text).toMatch(/^O Maki Studio em http:\/\/localhost:4747 está numa versão sem a rota do mod/)
   })
 })
 
@@ -305,6 +305,6 @@ describe('idioma do mod', () => {
     await w.clock.advance(5_000)
     expect(w.statuses.at(-1)).toBe('🏢 Valentina needs you in shop')
     const out = await $.command.run(RUN)
-    expect(out.text).toBe('Habblaud 0.3.0 at http://localhost:4850\n7 agents · 3 working · 1 needs you\n✋ Valentina (shop): approve a permission')
+    expect(out.text).toBe('Maki Studio 0.3.0 at http://localhost:4850\n7 agents · 3 working · 1 needs you\n✋ Valentina (shop): approve a permission')
   })
 })

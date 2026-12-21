@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="client/public/assets/brand/logo-mark@4x.png" width="96" alt="Logo do Habblaud: um pequeno prédio em pixel art" />
+  <img src="client/public/assets/brand/logo-mark@4x.png" width="96" alt="Logo do Maki Studio: um pequeno prédio em pixel art" />
 </p>
 
-<h1 align="center">Habblaud</h1>
+<h1 align="center">Maki Studio</h1>
+
+Maki Studio é um fork do [Habblaud](https://github.com/marmottajr/habblaud).
 
 <p align="center">
   <b>O escritório virtual dos seus agentes do Claude Code, do Codex e do Grok Build.</b><br />
@@ -20,13 +22,13 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/office.gif" width="820" alt="Animação de uma sala do Habblaud: personagens digitando nas mesas, subagentes com crachá e balões de atividade" />
+  <img src="docs/screenshots/office.gif" width="820" alt="Animação de uma sala do Maki Studio: personagens digitando nas mesas, subagentes com crachá e balões de atividade" />
 </p>
 
 ---
 
 Você abre o Claude Code em vários projetos, dispara subagentes, deixa tarefas rodando… e perde a noção de quem está
-fazendo o quê. O **Habblaud** transforma isso num escritório que dá para entender de relance: quem está digitando,
+fazendo o quê. O **Maki Studio** transforma isso num escritório que dá para entender de relance: quem está digitando,
 quem levantou a mão porque **precisa de você**, quem entregou o trabalho e foi embora, quem foi tomar um café
 enquanto espera a próxima instrução — e quanto de cada conta você já gastou na sessão de 5 horas e na semana.
 
@@ -35,7 +37,7 @@ eles veem futebol juntos no lounge, jogam videogame e ping-pong, fofocam na copa
 moedinhas no jokenpô. Veja em [Vida social](#vida-social).
 
 Tudo roda na sua máquina, lendo os arquivos que o próprio Claude Code já grava (e só as linhas `alias` do seu shell,
-para dar a letra de cada conta). Nada sai do computador: o Habblaud não lê credenciais nem faz chamadas externas.
+para dar a letra de cada conta). Nada sai do computador: o Maki Studio não lê credenciais nem faz chamadas externas.
 
 ## Sumário
 
@@ -59,7 +61,7 @@ para dar a letra de cada conta). Nada sai do computador: o Habblaud não lê cre
 ganha a sua sala ao longo do corredor. No topo, os contadores e o uso de cada conta; à esquerda, as salas e os
 agentes; embaixo, o feed de atividade.
 
-![Visão geral do Habblaud: prédio com recepção, copa, banheiros, lounge e salas de projeto; barra lateral com salas e agentes; uso das contas no topo; feed de atividade embaixo](docs/screenshots/overview.png)
+![Visão geral do Maki Studio: prédio com recepção, copa, banheiros, lounge e salas de projeto; barra lateral com salas e agentes; uso das contas no topo; feed de atividade embaixo](docs/screenshots/overview.png)
 
 <table>
   <tr>
@@ -110,7 +112,7 @@ ela, e o endereço antigo apaga e é desmontado. Assim o prédio não fica com b
 
 <table>
   <tr>
-    <td width="34%"><img src="docs/screenshots/mobile.png" alt="Habblaud no celular, com o uso das contas no topo" /></td>
+    <td width="34%"><img src="docs/screenshots/mobile.png" alt="Maki Studio no celular, com o uso das contas no topo" /></td>
     <td>
       <b>Também no celular.</b> A interface se adapta a telas pequenas: o uso das contas fica no topo, a lista de
       salas vira uma gaveta e os detalhes abrem de baixo para cima. Veja como liberar o acesso pela rede local em
@@ -134,15 +136,16 @@ ela, e o endereço antigo apaga e é desmontado. Assim o prédio não fica com b
 ### 1. Baixe o projeto
 
 ```bash
-git clone https://github.com/marmottajr/habblaud.git
-cd habblaud
+git clone --branch develop https://github.com/makiwebdeveloper/habblaud.git maki-studio
+cd maki-studio
+git remote add upstream https://github.com/marmottajr/habblaud.git
 npm install
 ```
 
-> O `npm install` só baixa ferramentas de compilação (Vite, TypeScript, tsx…). O servidor do Habblaud não tem
+> O `npm install` só baixa ferramentas de compilação (Vite, TypeScript, tsx…). O servidor do Maki Studio não tem
 > dependências de runtime: usa só módulos nativos do Node.
 
-### 2. Suba o Habblaud
+### 2. Suba o Maki Studio
 
 **Opção A — Docker (recomendado para deixar sempre ligado)**
 
@@ -164,7 +167,7 @@ Abra **http://localhost:4747**. Para desenvolver, use `npm run dev` (servidor + 
 
 Agora abra o Claude Code em qualquer projeto e veja o seu agente chegar pelo elevador. 🎉
 
-### 3. Instale o mod do Habblaud no Claude Code (recomendado)
+### 3. Instale o mod do Maki Studio no Claude Code (recomendado)
 
 ```bash
 npm run mod:install                        # o mod e os plugins de permissões e de mensagens, em cada conta
@@ -172,10 +175,10 @@ npm run mod:install -- --sem-permissoes    # sem responder permissões e pergunt
 npm run mod:install -- --sem-mensagens     # sem mandar mensagens aos agentes pelo escritório
 ```
 
-O Habblaud traz um [mod](https://code.claude.com/docs/en/plugins/mods/overview) (um plugin que roda dentro do
+O Maki Studio traz um [mod](https://code.claude.com/docs/en/plugins/mods/overview) (um plugin que roda dentro do
 Claude Code) e o instala em cada conta, pelo próprio `claude plugin`, a partir desta pasta. Com ele:
 
-- o **uso de 5 horas e semanal** de cada conta aparece ao vivo no Habblaud;
+- o **uso de 5 horas e semanal** de cada conta aparece ao vivo no Maki Studio;
 - o terminal mostra uma linha quando **outra sessão precisa de você** (permissão ou resposta);
 - o comando **`/habblaud`** passa a existir no Claude Code;
 - dá para **aprovar ou recusar pelo escritório** os pedidos de permissão ("Do you want to…") e **responder as
@@ -217,17 +220,17 @@ não ficarem dois capturando o uso ou respondendo o mesmo pedido.
 
 Se você também usa o **Codex** da OpenAI (a CLI `codex` ou o app), as sessões dele entram no mesmo escritório: cada
 projeto é uma sala — a mesma sala do Claude Code, quando os dois estão abertos no mesmo projeto — e cada sessão, um
-personagem com o selo **CODEX**. O Habblaud acha sozinho a pasta do Codex (`~/.codex`, `CODEX_HOME` ou `~/.codex*`) e
+personagem com o selo **CODEX**. O Maki Studio acha sozinho a pasta do Codex (`~/.codex`, `CODEX_HOME` ou `~/.codex*`) e
 lê as conversas, sem instalar nada. Para ver o Codex **ao vivo** (o que está fazendo agora, quem precisa de você) e
 aprovar comandos pelo escritório, instale os hooks:
 
 ```bash
-npm run codex:install      # acrescenta os hooks do Habblaud em ~/.codex/hooks.json (backup antes; os outros ficam)
+npm run codex:install      # acrescenta os hooks do Maki Studio em ~/.codex/hooks.json (backup antes; os outros ficam)
 npm run codex:status       # confere
 ```
 
-Depois, **abra o Codex e aprove os hooks do Habblaud em `/hooks`**: o Codex só roda um hook novo depois que você o
-aprova (o Habblaud nunca grava essa aprovação). Com o Habblaud no Docker, para mandar mensagens às sessões do Codex
+Depois, **abra o Codex e aprove os hooks do Maki Studio em `/hooks`**: o Codex só roda um hook novo depois que você o
+aprova (o Maki Studio nunca grava essa aprovação). Com o Maki Studio no Docker, para mandar mensagens às sessões do Codex
 deixe também `npm run codex:bridge` rodando no Mac (veja [Codex](#codex)).
 
 
@@ -235,21 +238,21 @@ deixe também `npm run codex:bridge` rodando no Mac (veja [Codex](#codex)).
 
 Se você usa o terminal do **Grok Build** (`grok`), as sessões abertas entram no mesmo escritório: cada projeto é uma
 sala — a mesma do Claude Code ou do Codex, quando estão abertos na mesma pasta — e cada sessão, um personagem com o
-selo **GROK**. O Habblaud acha sozinho a pasta (`~/.grok`, `GROK_HOME` ou `~/.grok*`) e lê os arquivos que a CLI já
+selo **GROK**. O Maki Studio acha sozinho a pasta (`~/.grok`, `GROK_HOME` ou `~/.grok*`) e lê os arquivos que a CLI já
 grava. Não há o que instalar e nenhuma chamada à xAI ou ao Cursor. `HABBLAUD_GROK=0` desliga. A janela de agentes do
 editor, a CLI antiga `cursor-agent` e os cloud agents não são lidos (veja [Grok Build](#grok-build)). No Docker a pasta
 `~/.grok` não é montada: use o modo Node.
 
 ### 6. OpenCode no escritório (opcional)
 
-Se você usa o [OpenCode](https://opencode.ai) como servidor (`opencode serve`), as sessões dele entram no escritório como agentes principais (na sala da pasta do projeto), e os subagentes, como subagentes do principal. Para ligar, defina `HABBLAUD_OPENCODE_URL` (por exemplo `http://127.0.0.1:4096`) e, se o servidor tiver senha, `HABBLAUD_OPENCODE_PASSWORD_FILE` (ou `HABBLAUD_OPENCODE_PASSWORD`); veja [Configuração](#configuração). Por enquanto o Habblaud só lê do servidor. Quando ele some, os agentes saem do escritório e voltam quando ele volta. Ainda não está no Docker: use o modo Node.
+Se você usa o [OpenCode](https://opencode.ai) como servidor (`opencode serve`), as sessões dele entram no escritório como agentes principais (na sala da pasta do projeto), e os subagentes, como subagentes do principal. Para ligar, defina `HABBLAUD_OPENCODE_URL` (por exemplo `http://127.0.0.1:4096`) e, se o servidor tiver senha, `HABBLAUD_OPENCODE_PASSWORD_FILE` (ou `HABBLAUD_OPENCODE_PASSWORD`); veja [Configuração](#configuração). Por enquanto o Maki Studio só lê do servidor. Quando ele some, os agentes saem do escritório e voltam quando ele volta. Ainda não está no Docker: use o modo Node.
 
 O `codex` no terminal, que roda as sessões num servidor em segundo plano (o daemon do app-server), também pode ser
-aprovado pelo escritório **sem os hooks**, pelo canal paralelo, com o Habblaud no modo Node (veja [Codex](#codex)).
+aprovado pelo escritório **sem os hooks**, pelo canal paralelo, com o Maki Studio no modo Node (veja [Codex](#codex)).
 
 ### Abrir no celular (opcional)
 
-Por padrão o Habblaud só aceita conexões do próprio computador. Para abrir no celular (no mesmo Wi-Fi), com Docker:
+Por padrão o Maki Studio só aceita conexões do próprio computador. Para abrir no celular (no mesmo Wi-Fi), com Docker:
 
 ```bash
 printf 'HABBLAUD_BIND=0.0.0.0\n' > .env
@@ -278,7 +281,7 @@ npm run docker:up
 O `remote:setup` grava no `.env` só o **hash** da senha (scrypt), cria uma CA local e o certificado do servidor em
 `~/.habblaud/remote-tls` e deixa um serviço anunciando `<nome>.local` na rede (mDNS; LaunchAgent no macOS, systemd no
 Linux). Abra `https://<nome>.local` no celular (com `:4748` se a porta 443 estava ocupada). Na primeira vez, aceite o
-aviso, toque em **Instale o certificado do Habblaud** e confie nele (iPhone: Ajustes › Perfil Baixado › Instalar e
+aviso, toque em **Instale o certificado do Maki Studio** e confie nele (iPhone: Ajustes › Perfil Baixado › Instalar e
 depois Ajustes › Geral › Sobre › Ajustes de Confiança de Certificados; Android: Segurança › Criptografia e
 credenciais › Instalar certificado › Certificado de CA), conferindo a impressão digital que o setup mostrou.
 
@@ -296,7 +299,7 @@ No Windows não há serviço automático de anúncio `.local`: use o IP do compu
 - **Entregas** (celular, com `terminal` liberado): o botão da caixinha no topo lista o que cada agente terminou, com
   resumo e anexos (prints, PDFs, arquivos que ele mandou) que abrem com um toque.
 - **Novo agente** (botão **+**): começa uma sessão do Claude Code em segundo plano no computador (`claude --bg`, na
-  pasta escolhida), que aparece no escritório e recebe mensagens e pedidos de permissão pelo Habblaud. Numa pasta que
+  pasta escolhida), que aparece no escritório e recebe mensagens e pedidos de permissão pelo Maki Studio. Numa pasta que
   o Claude Code ainda não conhece, abre a tela de sessão nova do app do Claude preenchida, e você aperta Enter lá.
   **Vem desligado:** precisa de `HABBLAUD_PTY=1` (a mesma liberação do
   [terminal interativo](#terminal-interativo-assumir-nova-sessão-e-encerrar); no Docker, ponha no `.env` e deixe o
@@ -320,11 +323,11 @@ Sem HTTPS a porta remota não sobe; `HABBLAUD_REMOTE_INSECURE_HTTP=1` força HTT
 rede). No modo Node: `HABBLAUD_REMOTE_PORT` e `HABBLAUD_REMOTE_HOST` (padrão `0.0.0.0:4748`) e
 `HABBLAUD_REMOTE_TLS_DIR` (padrão `~/.habblaud/remote-tls/server`).
 
-Atrás de um proxy reverso (ex.: Traefik terminando o HTTPS), `HABBLAUD_REMOTE_TRUST_PROXY=<ip>[,<ip>...]` (os IPs exatos do proxy **como o Habblaud os vê**; sem máscara) faz o freio do login usar o endereço real do cliente (`X-Forwarded-For`) e o cookie ganhar `Secure` quando o proxy fala HTTPS (`X-Forwarded-Proto: https`). Sem a variável, os dois cabeçalhos são ignorados, porque qualquer cliente os escreve, e todos os clientes atrás do proxy dividem o mesmo freio.
+Atrás de um proxy reverso (ex.: Traefik terminando o HTTPS), `HABBLAUD_REMOTE_TRUST_PROXY=<ip>[,<ip>...]` (os IPs exatos do proxy **como o Maki Studio os vê**; sem máscara) faz o freio do login usar o endereço real do cliente (`X-Forwarded-For`) e o cookie ganhar `Secure` quando o proxy fala HTTPS (`X-Forwarded-Proto: https`). Sem a variável, os dois cabeçalhos são ignorados, porque qualquer cliente os escreve, e todos os clientes atrás do proxy dividem o mesmo freio.
 
 ### Rodar como serviço (Linux e WSL)
 
-No Linux, ou no WSL com systemd ligado, o Habblaud pode rodar como serviço de usuário: o escritório sobe com a sessão, sem terminal aberto. Antes, rode `npm run build` (o serviço usa o `dist/`, igual ao `npm start`).
+No Linux, ou no WSL com systemd ligado, o Maki Studio pode rodar como serviço de usuário: o escritório sobe com a sessão, sem terminal aberto. Antes, rode `npm run build` (o serviço usa o `dist/`, igual ao `npm start`).
 
 ```bash
 npm run build
@@ -355,20 +358,20 @@ Depois, rode `wsl --shutdown` no Windows.
 ### Atualizar
 
 A versão em uso aparece na barra superior, ao lado de "Conectado", e em **Configurações › Sobre**. A cada 6 horas o
-Habblaud confere no GitHub se saiu uma versão nova (as [releases](https://github.com/marmottajr/habblaud/releases)
-deste repositório). Quando sai, aparece o selo verde **Nova versão** no lugar do número, com um aviso e um ponto no
+Maki Studio confere no GitHub se saiu uma versão nova (as [releases](https://github.com/marmottajr/habblaud/releases)
+do projeto original). Quando sai, aparece o selo verde **Nova versão** no lugar do número, com um aviso e um ponto no
 botão de configurações. Em **Sobre** ficam o link do que mudou e o botão **Verificar agora** (as notas de cada
 versão também estão no [`CHANGELOG.md`](CHANGELOG.md)). Para atualizar:
 
+Integre as atualizações do projeto original na branch `develop` quando quiser. Faça commit das alterações locais primeiro. `origin` aponta para o fork e `upstream` para o repositório original.
+
 ```bash
-git pull
+git switch develop
+git fetch upstream
+git merge upstream/main
 npm install
 npm run docker:up        # ou: npm run build && npm start (e depois npm run mod:install)
 ```
-
-> Se o `git pull` parar com "Your local changes to the following files would be overwritten by merge:
-> package-lock.json", rode `git checkout -- package-lock.json` e repita: até a 0.4.0, o `npm install` alterava esse
-> arquivo.
 
 O `docker:up` também atualiza o mod nas contas em que ele já está instalado, instala nas que ainda não o têm (para pular: `--no-mod`) e avisa:
 "Mod atualizado para 0.3.0 na Conta D; sessões abertas: /reload-plugins". No modo Node, rode `npm run mod:install`
@@ -401,7 +404,7 @@ npm run docker:up        # tira o container codetown e copia os dados do volume 
 
 ```bash
 npm run mod:uninstall                       # tira o mod, os plugins de permissões e de mensagens e o marketplace
-npm run codex:uninstall                     # tira os hooks do Habblaud do Codex (os outros ficam)
+npm run codex:uninstall                     # tira os hooks do Maki Studio do Codex (os outros ficam)
 npm run docker:down                         # para o container
 docker volume rm habblaud_habblaud-data     # apaga os dados do container (nomes, salas, linha do tempo e estatísticas)
 docker image rm habblaud:local              # apaga a imagem
@@ -516,7 +519,7 @@ estiver ocupado, entra quando ele terminar o que está fazendo. Subagentes e ses
   por dia, com busca por título, projeto ou conta. Uma sessão encerrada abre no terminal com projeto, título e data no
   cabeçalho e "Sessão encerrada às …" no rodapé; uma sessão ainda aberta abre o terminal ao vivo do agente.
 
-Como o terminal (e o histórico) mostra a conversa inteira, ele só existe quando o Habblaud está acessível **apenas pelo
+Como o terminal (e o histórico) mostra a conversa inteira, ele só existe quando o Maki Studio está acessível **apenas pelo
 próprio computador** (o padrão) e só abre por `http://localhost` ou `http://127.0.0.1`. Com a porta liberada para a rede
 (`HABBLAUD_BIND=0.0.0.0` ou `HABBLAUD_HOST=0.0.0.0`), ele fica desligado. Detalhes em
 [Privacidade e segurança](#privacidade-e-segurança).
@@ -532,7 +535,7 @@ abrem a mesma janela, com abas para os outros agentes do mesmo projeto.
   foco fora do terminal, `Esc` fecha a janela, e o foco volta para quem a abriu.
 - Sessão aberta noutro terminal: **Assumir daqui** (no topo da janela) encerra a sessão lá e continua a **mesma
   conversa** aqui (`claude --resume <sessão>`, na mesma pasta e conta). O personagem mantém o nome. No Windows, o
-  terminal de onde a sessão saiu volta ao normal (o Habblaud desliga os modos de mouse/teclado que o Claude ligou).
+  terminal de onde a sessão saiu volta ao normal (o Maki Studio desliga os modos de mouse/teclado que o Claude ligou).
 - **Encerrar** fecha a sessão, esteja ela aqui ou noutro terminal (a conversa fica salva).
 - **Nova sessão** (na gaveta da sala) abre um Claude Code novo na pasta do projeto.
 
@@ -540,8 +543,8 @@ Assumir e encerrar pedem um segundo clique; fechar a janela não encerra a sess�
 agente) pode ser arrastada pela barra e redimensionada pelo canto; duplo clique na barra devolve ao lugar.
 **Vem desligado:** ligue com `HABBLAUD_PTY=1` (leia antes o aviso em [Privacidade e segurança](#privacidade-e-segurança)).
 Usa o `node-pty`, o `@xterm/headless` (dependências opcionais) e o `claude` do PATH (`HABBLAUD_CLAUDE_BIN` para
-outro); só aceita pedidos do próprio computador. Ao iniciar, o Habblaud abre um terminal de teste: se o `node-pty` ou
-o `claude` não funcionarem, o recurso fica desligado e o log diz o motivo. **Reiniciar o Habblaud encerra as sessões
+outro); só aceita pedidos do próprio computador. Ao iniciar, o Maki Studio abre um terminal de teste: se o `node-pty` ou
+o `claude` não funcionarem, o recurso fica desligado e o log diz o motivo. **Reiniciar o Maki Studio encerra as sessões
 abertas por ele.**
 O terminal ao vivo continua no histórico de sessões, para subagentes e quando o interativo está desligado.
 
@@ -572,7 +575,7 @@ fazer e onde, com um selo de risco, e mostra os botões:
 - **Aprovar** — e, quando o Claude Code sugere, **Aprovar e não perguntar de novo** (a mesma regra que o terminal
   ofereceria, por exemplo `Bash(npm test:*)` neste projeto);
 - **Recusar** — com um motivo opcional, que vai para o agente, e a opção de interrompê-lo;
-- **Responder no terminal** — o Habblaud deixa o pedido de lado.
+- **Responder no terminal** — o Maki Studio deixa o pedido de lado.
 
 O diálogo continua aparecendo no terminal ao mesmo tempo, e vale o que você responder primeiro: respondeu no
 terminal, o pedido some do escritório sozinho. O contador **precisam de você** (e a tecla `P`) leva até cada pedido.
@@ -585,7 +588,7 @@ loja.”. Caminhos viram lugares (“na pasta do projeto X”, “na sua Área d
 um selo colorido diz o risco de aprovar:
 
 - **Risco baixo** (verde): ler; gravar ou editar dentro do projeto da sessão ou nas pastas internas do Claude Code,
-  do Codex e do Habblaud; rodar testes, build, lint e scripts do projeto.
+  do Codex e do Maki Studio; rodar testes, build, lint e scripts do projeto.
 - **Risco médio** (amarelo): comando que cria ou altera fora do projeto, instalar pacote, `git commit`/`push`/`pull`,
   acesso à internet, nuvem, encerrar programas, ferramentas MCP que mudam algo.
 - **Risco alto** (vermelho): apagar (`rm`, `git reset --hard`, `git clean`, force push, `DROP`/`DELETE`), `sudo`,
@@ -597,7 +600,7 @@ também (“O agente descreve: …”, com o verbo traduzido quando vem em ingl�
 e o comando ou diff continuam no cartão, recolhidos em **Detalhes técnicos** (um clique abre). Nas perguntas do
 `AskUserQuestion` nada muda.
 
-Opcional: com `HABBLAUD_EXPLICAR=claude` no ambiente do servidor, o Habblaud pede ao Claude Code deste computador
+Opcional: com `HABBLAUD_EXPLICAR=claude` no ambiente do servidor, o Maki Studio pede ao Claude Code deste computador
 (`claude -p --model haiku`, sem hooks, plugins nem sessão gravada) uma frase melhor para cada pedido, por cima da
 explicação automática. Isso **usa o seu plano** (uma chamada curta por pedido, com cache), leva alguns segundos e o
 risco nunca muda: o modelo só reescreve o texto; sem resposta em 8 s fica a explicação automática. Desligado por
@@ -609,7 +612,7 @@ a sua em **Outro**, e use **Responder**; **Recusar…** diz ao agente que você 
 terminal** deixa a pergunta lá. A resposta chega ao agente como se você tivesse escolhido no terminal.
 
 - O pedido passa por um hook `PermissionRequest` do Claude Code (o do plugin, ou o do jeito antigo), que só o desvia
-  quando há **alguma página do Habblaud aberta** neste computador; com o Habblaud parado ou sem nenhuma página, ele
+  quando há **alguma página do Maki Studio aberta** neste computador; com o Maki Studio parado ou sem nenhuma página, ele
   sai na hora e o terminal segue normal.
 - Sem resposta pelo escritório em 5 minutos (até 24 h com `HABBLAUD_PERMISSION_TIMEOUT=86400` no `env` do
   `settings.json`), o pedido volta a valer só no terminal (as opções do plugin estão em
@@ -618,7 +621,7 @@ terminal** deixa a pergunta lá. A resposta chega ao agente como se você tivess
   hook termina: responda pelo escritório ou use **Responder no terminal**. Numa espera maior que 5 minutos, se nenhuma
   página que responda ficar aberta por 5 minutos (e nenhum [celular com login](#celular-com-login-e-https-aprovando-pedidos)
   estiver configurado para responder), o pedido volta ao terminal.
-- Funciona com a mesma trava do terminal: só com o Habblaud acessível apenas pelo próprio
+- Funciona com a mesma trava do terminal: só com o Maki Studio acessível apenas pelo próprio
   computador e aberto por `http://localhost`. Confira com `npm run mod:status` (ou `npm run hooks:status`, no jeito
   antigo). Também funciona pelo [celular com login](#celular-com-login-e-https-aprovando-pedidos) (lá, é o padrão).
 - No modo demonstração, os agentes fictícios também pedem permissão e fazem perguntas (de mentira), para
@@ -654,7 +657,7 @@ e espera o próximo pedido, dar uma instrução nova ou corrigir o rumo, sem pro
 - A caixa mostra a situação: **na fila** (a sessão busca as mensagens a cada 2 segundos), **entregue** ou **não
   entregue**, com o motivo. Com o agente ocupado, a mensagem espera e entra quando ele terminar o turno, como um
   prompt digitado com o agente trabalhando.
-- O plugin roda dentro de cada sessão e só fala com o Habblaud em `127.0.0.1`. Sem ele (ou numa sessão aberta antes
+- O plugin roda dentro de cada sessão e só fala com o Maki Studio em `127.0.0.1`. Sem ele (ou numa sessão aberta antes
   da instalação: use `/reload-plugins`), aparece a dica de instalação no lugar da caixa. Subagentes não recebem
   mensagens.
 - Funciona com a mesma trava do terminal (só com acesso local) e pode ser desligado com `HABBLAUD_MENSAGENS=0`.
@@ -677,7 +680,7 @@ agente principal e clique no lápis ao lado do nome (**Editar personagem**). No 
 
 A escolha fica em `~/.habblaud/names.json` e some depois de 60 dias sem uso do projeto. O editor tem a mesma trava do
 terminal: o lápis só aparece com o terminal ligado (sem `HABBLAUD_TERMINAL=0`) e o acesso local, isto
-é, com o Habblaud acessível apenas pelo próprio computador e aberto por `http://localhost`.
+é, com o Maki Studio acessível apenas pelo próprio computador e aberto por `http://localhost`.
 
 ### Codex
 
@@ -686,20 +689,20 @@ subagentes, terminal e histórico, uso das janelas do plano e o **Meu dia** (só
 chip da conta do Codex é vazado e leva o selo **CODEX**.
 
 O nome do perfil tem prioridade sobre o nome do personagem na lista, nos detalhes e nas etiquetas. Se o Codex
-omitir o perfil do agente principal, você pode escrever `Habblaud-Agent: Revisão` na primeira linha do corpo do
+omitir o perfil do agente principal, você pode escrever `Maki Studio-Agent: Revisão` na primeira linha do corpo do
 `.agent.md`, depois do cabeçalho YAML. Use até 40 caracteres, começando por letra ou número. O nome aceita
 letras, números, espaços, ponto, hífen e sublinhado. O perfil aparece quando o Codex registra essas instruções
 em `developer_instructions` nas configurações do turno.
 
-O Habblaud também reconhece instruções que mencionam `developer_instructions` e apontam para um único perfil,
-como `[perfil Revisão](../../.codex/agents/revisao.toml)`. A linha `Habblaud-Agent` tem prioridade sobre o link.
-O Habblaud usa o texto do link sem abrir o arquivo TOML. O personagem da sala mantém o nome salvo.
+O Maki Studio também reconhece instruções que mencionam `developer_instructions` e apontam para um único perfil,
+como `[perfil Revisão](../../.codex/agents/revisao.toml)`. A linha `Maki Studio-Agent` tem prioridade sobre o link.
+O Maki Studio usa o texto do link sem abrir o arquivo TOML. O personagem da sala mantém o nome salvo.
 
-- **Sem instalar nada**, o Habblaud lê os arquivos que o próprio Codex grava (as conversas em `~/.codex/sessions`, as
+- **Sem instalar nada**, o Maki Studio lê os arquivos que o próprio Codex grava (as conversas em `~/.codex/sessions`, as
   travas das sessões abertas em `~/.codex/thread-writer-locks` e os nomes das conversas em
   `~/.codex/session_index.jsonl`). Só que o Codex grava cada passo **depois** que ele termina e nunca grava "esperando
   você" numa aprovação: sem os hooks, o escritório mostra o Codex com atraso.
-- **Com os hooks** (`npm run codex:install` e aprovar em `/hooks`), o Codex avisa o Habblaud a cada passo: a sessão
+- **Com os hooks** (`npm run codex:install` e aprovar em `/hooks`), o Codex avisa o Maki Studio a cada passo: a sessão
   aparece na hora, a atividade é a de agora e um pedido de aprovação levanta a mão do personagem.
 - **Aprovar pelo escritório**, de um de dois jeitos, conforme o Codex que pediu:
   - **`codex` no terminal, ligado ao daemon** (o servidor em segundo plano em que a CLI roda as sessões): o pedido
@@ -707,8 +710,8 @@ O Habblaud usa o texto do link sem abrir o arquivo TOML. O personagem da sala ma
     primeiro. Os botões são **Aprovar**, **Aprovar nesta sessão** (quando o Codex oferece; ele não pergunta de novo
     por pedidos iguais nesta sessão) e **Recusar** (sem motivo: esse canal não leva texto). Respondeu no terminal, o
     cartão fecha sozinho. O cartão mostra o comando de dentro (sem o `pwsh.exe -Command` em volta), e um pedido sem
-    nenhuma resposta que o escritório saiba dar fica só no terminal. Funciona sem os hooks, só com o Habblaud no modo
-    Node (no Docker, o container não alcança o daemon) e com o terminal do Habblaud ligado (mesma trava). O Habblaud só
+    nenhuma resposta que o escritório saiba dar fica só no terminal. Funciona sem os hooks, só com o Maki Studio no modo
+    Node (no Docker, o container não alcança o daemon) e com o terminal do Maki Studio ligado (mesma trava). O Maki Studio só
     se junta a um daemon que já está rodando: nunca o inicia nem muda a configuração dele. Também só se junta às
     conversas que o daemon já tem carregadas (nunca carrega uma), solta cada uma 60 segundos depois de o turno fechar e a
     assina de novo quando um turno abre, para não segurar a sessão de um terminal que você fechou. Com o turno aberto,
@@ -722,18 +725,18 @@ O Habblaud usa o texto do link sem abrir o arquivo TOML. O personagem da sala ma
     instalado só pelo npm (que põe no PATH só os atalhos `codex.cmd`/`codex.ps1`, sem o `codex.exe`), aponte
     `HABBLAUD_CODEX_BIN` para o executável nativo. `HABBLAUD_CODEX_APPSERVER=0` desliga.
   - **Nos demais** (o app do Codex, a extensão do VS Code e a CLI fora do daemon): pelo hook. Com alguma página do
-    Habblaud aberta, o pedido espera a sua resposta por até **25 segundos** (`npm run codex:install -- --espera <s>`,
+    Maki Studio aberta, o pedido espera a sua resposta por até **25 segundos** (`npm run codex:install -- --espera <s>`,
     de 5 a 120): **Aprovar** ou **Recusar** (com o motivo). Diferente do Claude Code, o Codex só mostra a aprovação no
     terminal **depois** que o escritório responde ou o prazo acaba — nesse meio-tempo o terminal mostra "Aguardando
-    resposta no Habblaud…". Passado o prazo, os botões do cartão desligam: a decisão já não chegaria ao Codex.
+    resposta no Maki Studio…". Passado o prazo, os botões do cartão desligam: a decisão já não chegaria ao Codex.
 
   Não há "sempre permitir" nem "interromper", e o Codex não deixa responder as perguntas dele por fora. O hook só
-  aceita a decisão de um Habblaud que prove ser o desta máquina, com a chave local `~/.habblaud/codex-hook.key` (o
-  Habblaud cria ao subir; no Docker, o `docker:up` cria no computador e a monta): sem ela, o pedido segue no terminal.
-  Depois de atualizar o Habblaud, reinicie-o, senão o hook novo não decide.
+  aceita a decisão de um Maki Studio que prove ser o desta máquina, com a chave local `~/.habblaud/codex-hook.key` (o
+  Maki Studio cria ao subir; no Docker, o `docker:up` cria no computador e a monta): sem ela, o pedido segue no terminal.
+  Depois de atualizar o Maki Studio, reinicie-o, senão o hook novo não decide.
 - **Mandar mensagens:** a caixa **Mandar mensagem** funciona para o Codex também, pelo `codex queue`: a mensagem entra
   na fila da sessão e o Codex a pega quando termina o que está fazendo (até uns 10 segundos depois). No modo Node o
-  próprio Habblaud roda o comando; **no Docker**, deixe `npm run codex:bridge` rodando no Mac (o container não
+  próprio Maki Studio roda o comando; **no Docker**, deixe `npm run codex:bridge` rodando no Mac (o container não
   enxerga o seu Codex).
 - **Uso do plano:** com os hooks, no começo e no fim de cada sessão e no fim de cada turno, o hook pergunta ao próprio
   Codex, em segundo plano (`codex app-server`, `account/rateLimits/read`, que não roda modelo nenhum), e manda os
@@ -741,7 +744,7 @@ O Habblaud usa o texto do link sem abrir o arquivo TOML. O personagem da sala ma
   (`codex exec --ephemeral`). Cada conta (`CODEX_HOME`) é lida no máximo a cada 5 minutos, e só pelos eventos da sessão
   principal (os de um subagente não leem). O hook usa `HABBLAUD_CODEX_BIN`; no Windows, o `codex.exe` da extensão do
   VS Code de versão mais nova; senão o `codex` do PATH. Sem os hooks, o uso vem dos próprios arquivos do Codex e só se
-  renova enquanto alguma sessão roda (sem sessão aberta, o Habblaud relê a cada minuto, para pegar uma sessão curta que
+  renova enquanto alguma sessão roda (sem sessão aberta, o Maki Studio relê a cada minuto, para pegar uma sessão curta que
   já fechou). O cartão mostra só os medidores que o plano tem (num plano só semanal, só a semana), a idade dos números e
   "sem cota" quando o workspace ficou sem créditos.
 - **Lançado por uma sessão do Claude Code:** um `codex exec` que uma sessão do Claude Code roda (um revisor numa cópia
@@ -750,16 +753,16 @@ O Habblaud usa o texto do link sem abrir o arquivo TOML. O personagem da sala ma
   da pasta, como antes.
 - **Quando a sessão entra:** com a primeira mensagem (é quando o Codex grava a pasta do projeto); uma CLI aberta e
   ainda sem conversa não aparece.
-- **Enquanto está aberta:** o Habblaud confere se o Codex ainda segura a trava da sessão (sem nunca travá-la). No
+- **Enquanto está aberta:** o Maki Studio confere se o Codex ainda segura a trava da sessão (sem nunca travá-la). No
   Windows e no Linux, a sessão fica no escritório pelo tempo que estiver aberta, mesmo parada há horas, e um turno
   longo continua "trabalhando"; no macOS, no Docker e com a pasta do Codex noutro kernel ou na rede (o `/mnt/c` do
   WSL2, NFS, uma pasta compartilhada de VM), onde isso não dá para conferir, a sessão sem nenhuma linha nova há 12
   horas sai, e um turno sem nenhuma escrita há 30 minutos fica ocioso (e volta a trabalhar quando o arquivo volta a
-  crescer). Reiniciado no meio de um turno, o Habblaud lê a conversa de trás para frente até o começo dele.
+  crescer). Reiniciado no meio de um turno, o Maki Studio lê a conversa de trás para frente até o começo dele.
 - **Quando a sessão sai do escritório:** a CLI do Codex roda as sessões num servidor em segundo plano, que só
   descarrega a conversa depois de ela ficar ociosa e sem ninguém inscrito, num prazo do próprio Codex (no teste com o
   0.160.1, cerca de 1 a 2 minutos; o código do Codex prevê até 30 minutos, `thread_unload_delay_secs`); até lá a trava
-  continua presa, e o personagem pode continuar no escritório mesmo com o terminal fechado. O Habblaud segura a
+  continua presa, e o personagem pode continuar no escritório mesmo com o terminal fechado. O Maki Studio segura a
   conversa só 60 segundos depois de o turno fechar (e de novo por uns 60 segundos quando é reiniciado ou quando outro
   cliente do Codex volta a carregar a conversa, o que recomeça a contagem do Codex), então um terminal fechado sai no
   tempo do Codex: no pior caso, esses 60 segundos mais o prazo do Codex.
@@ -781,7 +784,7 @@ O Habblaud usa o texto do link sem abrir o arquivo TOML. O personagem da sala ma
 A CLI `grok` (Grok Build, o agente de código da xAI) aparece ao lado do Claude Code e do Codex: um personagem na sala
 do projeto, com o selo **GROK**, o que está fazendo agora e os tokens e o custo da sessão.
 
-- O Habblaud só lê os arquivos que a CLI já grava em `~/.grok` (ou `GROK_HOME`, ou qualquer `~/.grok*`): `active_sessions.json`
+- O Maki Studio só lê os arquivos que a CLI já grava em `~/.grok` (ou `GROK_HOME`, ou qualquer `~/.grok*`): `active_sessions.json`
   (sessões abertas e o processo delas), `sessions/<projeto>/<id>/summary.json` (título, modelo, branch, se é subagente),
   `updates.jsonl` (o turno, acompanhado pelo fim), `usage.json` (tokens e custo) e `signals.json` (contagens). Nunca abre
   `config.toml`, arquivo de auth ou chave, e nunca escreve nessa pasta. Não há chamada de rede.
@@ -794,15 +797,15 @@ do projeto, com o selo **GROK**, o que está fazendo agora e os tokens e o custo
   Um fork ou um worktree continua um agente principal na pasta dele.
 - A janela de agentes do editor, a CLI antiga `cursor-agent` e os cloud agents não são lidos. O editor guarda o chat no
   mesmo banco das credenciais. O `cursor-agent` guarda um banco opaco por conversa. Cloud agents rodam em outra máquina:
-  um hook de lá não alcança o Habblaud da sua. As outras ferramentas continuam podendo mandar eventos para
+  um hook de lá não alcança o Maki Studio da sua. As outras ferramentas continuam podendo mandar eventos para
   `POST /api/external/events`.
 - Não há caixa de mensagem nem cartão de janela de plano (a CLI não grava as janelas de 5 horas e semanal). Tokens e
   custo ficam no agente. `HABBLAUD_GROK=0` desliga a fonte. `HABBLAUD_GROK_DIRS` lista as pastas no lugar da detecção.
-- O Docker não monta `~/.grok`. Rode o Habblaud no modo Node para ver essas sessões.
+- O Docker não monta `~/.grok`. Rode o Maki Studio no modo Node para ver essas sessões.
 
 ### Outras ferramentas (agentes externos)
 
-Ferramentas sem suporte próprio no Habblaud entram no escritório mandando eventos para `POST /api/external/events`, de um
+Ferramentas sem suporte próprio no Maki Studio entram no escritório mandando eventos para `POST /api/external/events`, de um
 script, de um hook ou de um wrapper. O terminal do Grok Build já tem fonte própria (veja [Grok Build](#grok-build));
 este caminho é para as outras ferramentas. Cada ferramenta vira uma conta e cada sessão, um personagem na sala do projeto,
 com o nome da ferramenta no selo (como o **CODEX**). O `scripts/agent-event.mjs` manda os eventos pela linha de
@@ -827,12 +830,12 @@ node scripts/agent-event.mjs end      --tool script
 - **O corpo do POST** (JSON): `{tool, toolLabel?, session, event, cwd?, title?, model?, text?, kind?, detail?,
   toolName?, input?}`; `tool` é um nome curto em minúsculas (`script`), que vira o id da conta.
 - **Limites:** só vale pelo próprio computador (como os eventos do Codex); não há terminal, histórico, tokens,
-  responder nem mandar mensagens (o Habblaud não tem como falar com a ferramenta); e os agentes externos **nunca
+  responder nem mandar mensagens (o Maki Studio não tem como falar com a ferramenta); e os agentes externos **nunca
   sobem ao Habblaud World**. `HABBLAUD_EXTERNAL=0` desliga.
 
 ### GitHub no escritório
 
-O que os agentes fazem no GitHub anima a sala do projeto, sem token e sem acessar a internet: o Habblaud lê nos
+O que os agentes fazem no GitHub anima a sala do projeto, sem token e sem acessar a internet: o Maki Studio lê nos
 transcripts as chamadas (`gh pr create`, `gh pr merge`, `git push`, `gh run watch`, `gh pr checks`, `gh run view`,
 `gh release create` e as ferramentas do MCP do GitHub) e os resultados delas.
 
@@ -850,7 +853,7 @@ transcripts as chamadas (`gh pr create`, `gh pr merge`, `git push`, `gh run watc
 </table>
 
 Cada evento também gera um aviso ("🎉 Danilo abriu o PR #12 em habblaud", "🚨 CI falhou em habblaud (feat/x)") e entra
-no feed. Só o que acontece ao vivo anima a sala: o que já estava nos transcripts quando o Habblaud abriu vai só para o
+no feed. Só o que acontece ao vivo anima a sala: o que já estava nos transcripts quando o Maki Studio abriu vai só para o
 histórico. Com "reduzir movimento" ligado no sistema, nada pisca nem gira. No modo demonstração, PRs, merges e CIs
 fictícios aparecem de tempos em tempos.
 ### Meu dia
@@ -859,10 +862,10 @@ O botão **Meu dia** (ou a tecla `M`) mostra para onde foi o dia: quanto tempo o
 em destaque, quanto tempo ficaram **esperando você** (permissão, pergunta ou escolha) — com a maior espera, quem
 esperou, onde e quando. Ao lado, sessões, subagentes, pedidos, tokens e custo (quando o Claude Code grava o custo no
 transcript), e gráficos por hora, por projeto (do que mais esperou você para o que menos esperou) e por conta, além
-do ranking das maiores esperas. Escolha o dia no seletor (o Habblaud guarda os últimos 30); aberto no dia de hoje,
+do ranking das maiores esperas. Escolha o dia no seletor (o Maki Studio guarda os últimos 30); aberto no dia de hoje,
 o painel se atualiza a cada 30 s. Cada gráfico tem uma versão em tabela, e a legenda liga e desliga cada status.
 
-O tempo é **tempo de agente**: dois agentes trabalhando por uma hora contam duas horas. O Habblaud só conta o que
+O tempo é **tempo de agente**: dois agentes trabalhando por uma hora contam duas horas. O Maki Studio só conta o que
 acontece enquanto ele está rodando, e o dia segue o fuso do seu navegador. Com o modo demonstração ligado, o painel
 mostra números fictícios (com o selo "demonstração") e deixa alternar para os dados reais; os agentes do demo nunca
 entram nas estatísticas de verdade.
@@ -884,11 +887,11 @@ Quer ver o escritório cheio sem ter sessões abertas?
 > veja [Codex](#codex). O resto desta seção é sobre o Claude Code.
 
 Se você usa mais de uma conta do Claude Code (por exemplo, um atalho `c` com `~/.claude` e um `d` com
-`CLAUDE_CONFIG_DIR=~/.claude-conta2`), o Habblaud mostra todas juntas: cada agente leva o chip da sua conta e o topo
+`CLAUDE_CONFIG_DIR=~/.claude-conta2`), o Maki Studio mostra todas juntas: cada agente leva o chip da sua conta e o topo
 mostra, para cada conta, o **percentual usado** da sessão de 5 horas e da semana e **quando cada limite reinicia**.
 
 **Como as contas são reconhecidas.** Cada pasta de configuração do Claude Code é uma conta: `~/.claude` e qualquer
-`~/.claude*` com `projects/` ou `sessions/` (além de `CLAUDE_CONFIG_DIR`). Para dar a letra de cada uma, o Habblaud
+`~/.claude*` com `projects/` ou `sessions/` (além de `CLAUDE_CONFIG_DIR`). Para dar a letra de cada uma, o Maki Studio
 lê nos arquivos do shell (`~/.zshrc`, `~/.bashrc`…) **somente** as linhas `alias x='... claude ...'`:
 
 ```bash
@@ -898,14 +901,14 @@ alias d='CLAUDE_CONFIG_DIR=~/.claude-conta2 claude'
 
 vira **Conta C** e **Conta D**. Só valem atalhos de até 3 letras; contas sem atalho recebem A, B…
 
-**De onde vêm os números.** O jeito recomendado é o mod do Habblaud (`npm run mod:install`, Claude Code 2.1.287+):
+**De onde vêm os números.** O jeito recomendado é o mod do Maki Studio (`npm run mod:install`, Claude Code 2.1.287+):
 dentro de cada sessão, ele recebe do próprio Claude Code os limites do plano e guarda só os percentuais de 5 horas e
 da semana (e quando reiniciam) em `~/.habblaud/usage/<conta>.json`. Os números chegam depois da próxima resposta de
 cada conta. Confira com `npm run mod:status`. Em versões anteriores do Claude Code, o tap de statusline
 (`npm run usage:install`) faz o mesmo pelo comando de statusline, no mesmo arquivo.
 
 **Avisos de limite de uso.** Quando uma janela (a sessão de 5 horas ou a semana) de uma conta chega a 80% e depois a
-95%, o Habblaud mostra um aviso (toast), uma vez por conta e janela até reiniciar. Só avisa com números atuais (não com
+95%, o Maki Studio mostra um aviso (toast), uma vez por conta e janela até reiniciar. Só avisa com números atuais (não com
 leituras antigas, contas de demonstração nem no timelapse) e é silencioso: sem som e sem notificação do navegador.
 Desligue em **Configurações › Avisos › Avisos de limite de uso**.
 
@@ -919,22 +922,22 @@ vem do Claude Code pelo tap de statusline; sem ela, aparecem só os tokens, sem 
 <summary><b>Detalhes do tap e do cache do /usage</b></summary>
 
 - O `usage:install` (jeito antigo) altera, em `<conta>/settings.json`, **só** o campo `statusLine.command`: o comando
-  original (ex.: `npx -y ccstatusline`) passa a rodar através de `node "<pasta do Habblaud>/scripts/statusline-tap.mjs" --
+  original (ex.: `npx -y ccstatusline`) passa a rodar através de `node "<pasta do Maki Studio>/scripts/statusline-tap.mjs" --
   <comando original>` (no Windows, o comando original roda no Git Bash, como o Claude Code o rodaria). Uma cópia do
   arquivo vai antes para `settings.json.habblaud-backup-<data>`. Se a conta não tinha statusline, é criado um que só
   captura o uso. `npm run usage:install -- --dry-run` mostra o que mudaria sem gravar.
 - O tap repassa o mesmo JSON ao seu statusline (saída e código de saída continuam os dele) e grava **somente**
   `{accountId, configDir, fetchedAt, five_hour, seven_day}` — nada de prompts, custos ou caminhos de projeto. Qualquer
-  falha na captura é ignorada: o statusline nunca quebra por causa do Habblaud.
+  falha na captura é ignorada: o statusline nunca quebra por causa do Maki Studio.
 - Para o **Contexto usado**, o tap grava também `context/<sessão>.json` na mesma pasta, com **somente**
   `{sessionId, contextWindow, fetchedAt}` (o tamanho da janela de contexto da sessão). Arquivos de sessões paradas há
   mais de uma semana são apagados.
 
 | Fonte | Como funciona |
 | --- | --- |
-| **Mod do Habblaud** (recomendado) | Ao vivo, como descrito acima. Substitui o tap: o `mod:install` tira o tap da conta. |
+| **Mod do Maki Studio** (recomendado) | Ao vivo, como descrito acima. Substitui o tap: o `mod:install` tira o tap da conta. |
 | Tap de statusline (Claude Code anterior ao 2.1.287) | Ao vivo, pelo comando de statusline, no mesmo arquivo. |
-| Cache do `/usage` (sempre ligado) | O Claude Code grava o último resultado do comando `/usage`. No modo Node, o Habblaud relê a cada 60 s; no Docker, vale o valor lido no último `npm run docker:up`. Só muda quando alguém roda `/usage`. |
+| Cache do `/usage` (sempre ligado) | O Claude Code grava o último resultado do comando `/usage`. No modo Node, o Maki Studio relê a cada 60 s; no Docker, vale o valor lido no último `npm run docker:up`. Só muda quando alguém roda `/usage`. |
 
 As fontes são arquivos locais: nenhuma lê senhas ou tokens, nem faz chamadas de rede. Vale sempre a fonte com os
 números mais recentes. Números com mais de 30 minutos aparecem como **desatualizados**; uma janela que já reiniciou
@@ -952,7 +955,7 @@ Tudo funciona sem configurar nada. Se precisar ajustar, use variáveis de ambien
 | `HABBLAUD_HOST` | `127.0.0.1` | Interface do servidor no modo Node. Fora de `127.0.0.1`/`localhost`, o terminal (e responder e mandar mensagens pelo escritório) fica desligado. |
 | `HABBLAUD_BIND` | `127.0.0.1` | Só Docker (no `.env`): onde a porta é publicada. `0.0.0.0` libera a rede local (e desliga o terminal e o que age sobre as sessões). |
 | `HABBLAUD_CLAUDE_DIRS` | detecção automática | Pastas das contas, separadas por vírgula (ex.: `/caminho/conta1,/caminho/conta2`). No WSL, a detecção automática também observa (só para acompanhar) as pastas do Claude Code do Windows em `/mnt/<unidade>/Users/<você>/.claude*`. |
-| `HABBLAUD_DATA_DIR` | `~/.habblaud` | Onde o Habblaud guarda os próprios dados (nomes dos personagens e das salas, linha do tempo do timelapse e estatísticas do Meu dia). |
+| `HABBLAUD_DATA_DIR` | `~/.habblaud` | Onde o Maki Studio guarda os próprios dados (nomes dos personagens e das salas, linha do tempo do timelapse e estatísticas do Meu dia). |
 | `HABBLAUD_TIMELINE` | ligado | `0` desliga a gravação da linha do tempo (os dias já gravados continuam no timelapse). No Docker fica sempre ligado. |
 | `HABBLAUD_USAGE_DIR` | `~/.habblaud/usage` | Onde o mod (ou o tap de statusline) grava o uso. |
 | `HABBLAUD_DEMO` | desligado | `1` liga o modo demonstração ao iniciar. |
@@ -970,7 +973,7 @@ Tudo funciona sem configurar nada. Se precisar ajustar, use variáveis de ambien
 | `HABBLAUD_GROK_DIRS` | detecção automática | Pastas do Grok Build, separadas por vírgula (no lugar de `~/.grok*` e `GROK_HOME`). |
 | `HABBLAUD_CODEX_BIN` | `codex` do PATH (no Windows, `codex.exe`) | O binário do Codex que entrega as mensagens (`codex queue`), no modo Node ou no `npm run codex:bridge`, e que o canal paralelo usa para se juntar ao daemon. |
 | `HABBLAUD_OPENCODE_URL` | desligado | Endereço do servidor `opencode serve` (por exemplo `http://127.0.0.1:4096`), no modo Node. Só a origem: sem usuário, caminho nem parâmetros. Sem ela, o OpenCode fica desligado. |
-| `HABBLAUD_OPENCODE_PASSWORD_FILE` | — | Arquivo com a senha do servidor (basic auth, usuário `opencode`). Lido ao iniciar o Habblaud; vence `HABBLAUD_OPENCODE_PASSWORD`. |
+| `HABBLAUD_OPENCODE_PASSWORD_FILE` | — | Arquivo com a senha do servidor (basic auth, usuário `opencode`). Lido ao iniciar o Maki Studio; vence `HABBLAUD_OPENCODE_PASSWORD`. |
 | `HABBLAUD_OPENCODE_PASSWORD` | — | A senha do servidor, quando não há arquivo.|
 | `HABBLAUD_EXTERNAL` | ligado | `0` desliga os agentes externos (`POST /api/external/events`, ver [Outras ferramentas](#outras-ferramentas-agentes-externos)). |
 | `HABBLAUD_EXTERNAL_TTL` | `30` | Minutos sem eventos até um agente externo sair sozinho (1 a 1440).|
@@ -988,12 +991,12 @@ Tudo funciona sem configurar nada. Se precisar ajustar, use variáveis de ambien
 
 ## Habblaud World
 
-O Habblaud World é uma cidade online em pixel art onde cada Habblaud vira um prédio, aceso ao vivo enquanto os agentes
+O Habblaud World é uma cidade online em pixel art onde cada Maki Studio vira um prédio, aceso ao vivo enquanto os agentes
 trabalham, e cada pessoa passeia com um personagem. **Vem ligado por padrão**, apontando para `server.habblaud.com`;
 **nada sai do computador até você criar a conta** e entrar, e `HABBLAUD_WORLD=0` desliga tudo. O acesso é liberado por
 lista de espera.
 
-**Como configurar.** As variáveis abaixo (no `.env` ou no ambiente) são opcionais: sem elas, o Habblaud aponta para o
+**Como configurar.** As variáveis abaixo (no `.env` ou no ambiente) são opcionais: sem elas, o Maki Studio aponta para o
 servidor oficial. A seção aparece na janela **Habblaud World** (o botão de cidade na barra do topo) e só funciona pelo próprio computador (nunca pela porta do celular); a
 conta fica só aqui, em `~/.habblaud/world.json` (permissão 600; no Docker, no volume `/data`).
 
@@ -1013,7 +1016,7 @@ exato da última remessa, com o tamanho em bytes e a resposta do mundo.
 **Conta e lista de espera.** Cadastro com e-mail, **nome de jogador** (3 a 20 caracteres, único no mundo: fica reservado
 para você enquanto espera na lista e vira o nome do personagem) e senha (12 caracteres ou mais; senhas que já vazaram
 são recusadas), código de 6 dígitos por e-mail e o aceite dos Termos de Uso e da Política de Privacidade. Toda conta
-entra numa lista de espera, e o acesso é liberado por lotes: o Habblaud aberto confere sozinho a cada 30 minutos. Até 3
+entra numa lista de espera, e o acesso é liberado por lotes: o Maki Studio aberto confere sozinho a cada 30 minutos. Até 3
 computadores por conta (**Dispositivos**, com revogar).
 
 **Personagem.** O nome de jogador escolhido no cadastro (dá para trocar depois, uma vez a cada 30 dias), o mesmo editor
@@ -1025,7 +1028,7 @@ ao vivo. O cartão **Seu prédio** mostra a conexão, os andares, os agentes, a 
 remessa ou para o prédio (versão antiga, outro computador, conta suspensa ou banida), o motivo; conta suspensa ou
 banida ganha **Recorrer por e-mail**. Um prédio marcado como "não verificado" (números fora do plausível, em revisão)
 fica fora de placares e destaques e mostra **Contestar por e-mail**. Quando o mundo está em manutenção, o cartão diz, e
-o Habblaud tenta de novo sozinho.
+o Maki Studio tenta de novo sozinho.
 
 **Visibilidade.** Ao vivo (andares, contadores e o status de cada personagem) ou **modo discreto** (só aceso ou apagado
 e o número de andares); fechado a visitas; esconder o país; os **tokens** do prédio só em faixas (até 100 mil, 1
@@ -1057,23 +1060,23 @@ você estava fora" com as visitas, os likes e os carimbos deixados na portaria (
 dias depois, é retirado). **Sair do mundo** retira o prédio e libera o lote; a conta e o personagem continuam, e voltar
 cria um prédio novo. **Excluir conta** (em **Conta e dados**, com o código que chega por e-mail) tira o prédio e o
 perfil do mundo na hora, apaga a conta, os likes, os bloqueios, as denúncias feitas e os dispositivos do banco em 7 dias
-(e dos backups em até 30) e apaga o `world.json` deste computador. Sem notícias do Habblaud por 7 dias, o prédio some do
+(e dos backups em até 30) e apaga o `world.json` deste computador. Sem notícias do Maki Studio por 7 dias, o prédio some do
 mapa e, 30 dias depois, é retirado; um e-mail avisa 3 dias antes (desligável em **Conta e dados**).
 
 **Exportar.** **Baixar meus dados** (em **Conta e dados**) salva `habblaud-world-dados.json` com o que o mundo guarda da
 sua conta: e-mail, datas, personagem, visibilidade, dispositivos, prédio, likes dados, bloqueios e denúncias feitas. Uma
 vez por dia.
 
-**Dados verdadeiros.** O World só funciona se os prédios forem de verdade: mudar o Habblaud para mandar andares,
+**Dados verdadeiros.** O World só funciona se os prédios forem de verdade: mudar o Maki Studio para mandar andares,
 agentes, status, tokens ou personagens inventados ou inflados quebra os Termos de Uso e bane a conta (o servidor confere
-a plausibilidade de cada pacote). Mudar o Habblaud para qualquer outra coisa continua livre (MIT). Como o Habblaud fala
+a plausibilidade de cada pacote). Mudar o Maki Studio para qualquer outra coisa continua livre (MIT). Como o Maki Studio fala
 com o World: [shared/world/README.md](shared/world/README.md).
 
 **Testar com um servidor do mundo local.** Para quem desenvolve o World, com o servidor do mundo rodando no próprio
 computador (por exemplo, em Docker, publicado na porta 4848):
 
 - Fora do Docker: `HABBLAUD_WORLD_URL=http://127.0.0.1:4848 npm run dev`.
-- Com o Habblaud no Docker: no `.env` desta pasta, `HABBLAUD_WORLD_URL=http://host.docker.internal:4848` e
+- Com o Maki Studio no Docker: no `.env` desta pasta, `HABBLAUD_WORLD_URL=http://host.docker.internal:4848` e
   `HABBLAUD_WORLD_DEV=1`; depois, `npm run docker:up`, que termina com a linha do World
   (`Habblaud World: ligado: http://host.docker.internal:4848`, ou por que ficou desligado). O `docker-compose.yml` já liga
   `host.docker.internal` ao host (`extra_hosts` com `host-gateway`; no Docker Desktop o nome já existe). No Linux, o
@@ -1097,7 +1100,7 @@ Coloque um PNG na pasta `brand/` dentro da pasta de dados (`~/.habblaud/brand/`,
 | `logo.png` | Ícone da barra superior e da tela de abertura, favicon e ícones do app. Use uma imagem quadrada de 256×256 ou maior, de preferência com fundo transparente. |
 | `signage.png` (opcional) | Placa na parede da recepção. Formato largo (ex.: 64×16 em pixel art ou 256×64). Sem ele, a placa mostra o `logo.png`. |
 
-Basta recarregar a página, sem reiniciar. Para voltar à marca do Habblaud, apague os arquivos. O navegador guarda o
+Basta recarregar a página, sem reiniciar. Para voltar à marca do Maki Studio, apague os arquivos. O navegador guarda o
 favicon por conta própria: se a aba continuar com o ícone antigo, abra o endereço numa aba anônima para conferir.
 
 **No Docker**, a pasta de dados é o volume `/data`:
@@ -1107,7 +1110,7 @@ docker compose exec habblaud mkdir -p /data/brand
 docker compose cp ./logo.png habblaud:/data/brand/logo.png
 ```
 
-O nome "Habblaud" ao lado do ícone e a imagem de prévia ao compartilhar o link continuam os do projeto.
+O nome "Maki Studio" ao lado do ícone e a imagem de prévia ao compartilhar o link continuam os do projeto.
 
 
 ## Como funciona
@@ -1145,7 +1148,7 @@ shared/   protocolo (types.ts), atividades em PT-BR, nomes, simulador de demonst
 server/   servidor HTTP + SSE: contas e uso, leitura das sessões e transcripts, modelo do escritório
 client/   Vite: src/art (pixel art procedural), src/world (o escritório no canvas), src/ui (interface)
 scripts/  build do servidor, docker-up, instaladores (mod, tap de statusline e hook de permissão) e screenshots
-mod/      o mod do Habblaud e os plugins de permissões e de mensagens (plugins do Claude Code; marketplace em .claude-plugin/)
+mod/      o mod do Maki Studio e os plugins de permissões e de mensagens (plugins do Claude Code; marketplace em .claude-plugin/)
 ```
 
 | Rota | Descrição |
@@ -1185,7 +1188,7 @@ Mais detalhes do servidor em [`server/README.md`](server/README.md).
 | `~/.habblaud/usage/` | `/usage` (somente leitura) | Uso capturado pelo mod (ou pelo tap de statusline). |
 | `<pasta do Codex>/sessions/`, `archived_sessions/`, `thread-writer-locks/` e `session_index.jsonl` | `/codex/<conta>/...` (somente leitura) | Conversas do Codex, travas das sessões abertas e nomes das conversas. A pasta do Codex sem `sessions/` fica de fora. |
 | `~/.habblaud/codex-hook.key` | `/keys/codex-hook.key` (somente leitura) | Chave do hook do Codex (o `docker:up` cria se faltar): no container, os eventos e pedidos do hook chegam pela rede do Docker e só valem com a prova dela. No Linux com o Docker Engine e o seu uid diferente de 1000 (o do usuário do container), a chave fica com modo 0640 e o container ganha o grupo dela (`group_add`), para conseguir lê-la, desde que esse grupo seja só seu (senão o `docker:up` avisa e a chave continua 0600). |
-| volume `habblaud-data` | `/data` | Dados do próprio Habblaud (nomes dos personagens, linha do tempo do timelapse e estatísticas do Meu dia). |
+| volume `habblaud-data` | `/data` | Dados do próprio Maki Studio (nomes dos personagens, linha do tempo do timelapse e estatísticas do Meu dia). |
 | `~/.habblaud/remote-tls/server/` | `/remote-tls` (somente leitura) | Só depois do `npm run remote:setup`: o certificado e a chave do servidor do [celular com login](#celular-com-login-e-https-aprovando-pedidos) (nunca a chave da CA). |
 
 Com `HABBLAUD_CODEX=0` (no `.env` ou no ambiente), nada do Codex é montado. A pasta do Grok Build (`~/.grok`) também
@@ -1198,7 +1201,7 @@ organização) são lidos no host pelo `docker:up` e passados ao container.
 
 ## Privacidade e segurança
 
-- **Só leitura:** o Habblaud nunca grava nas pastas do Claude Code. As exceções são os instaladores, que você roda:
+- **Só leitura:** o Maki Studio nunca grava nas pastas do Claude Code. As exceções são os instaladores, que você roda:
   o `npm run mod:install` / `mod:uninstall` usa o próprio `claude plugin` (que registra o marketplace e os plugins
   no `settings.json` e em `<conta>/plugins/`) e, na instalação, tira o tap e o hook antigos com backup; no jeito
   antigo, o `npm run usage:install` / `usage:uninstall` muda só o `statusLine.command` do `settings.json` e o
@@ -1206,7 +1209,7 @@ organização) são lidos no host pelo `docker:up` e passados ao container.
 - **O mod:** roda dentro de cada sessão do Claude Code, com as suas permissões (como todo mod), e faz só o que está
   listado em [`mod/README.md`](mod/README.md) — `claude plugin validate mod/habblaud` mostra os eventos e as chamadas,
   sem rodar nada. Grava só os percentuais de uso de 5 horas e da semana (e quando reiniciam) em
-  `~/.habblaud/usage/<conta>.json`; para a linha de "precisa de você" e o `/habblaud`, só fala com o Habblaud em
+  `~/.habblaud/usage/<conta>.json`; para a linha de "precisa de você" e o `/habblaud`, só fala com o Maki Studio em
   `127.0.0.1`. Não lê a conversa, não chama o modelo e não envia nada para fora do computador. Ele é lido desta
   pasta: o que estiver nela (inclusive depois de um `git pull`) é o que roda. O plugin de mensagens
   (`habblaud-mensagens`) é separado justamente porque age: digita na sessão o que você mandou pelo escritório.
@@ -1218,7 +1221,7 @@ organização) são lidos no host pelo `docker:up` e passados ao container.
   O [Habblaud World](#habblaud-world) (ligado por padrão) só manda algo ao servidor do mundo depois de você criar a
   conta e entrar, e só o que está em [o que sai](docs/world/privacidade.md); `HABBLAUD_WORLD=0` desliga tudo.
   O [celular com login](#celular-com-login-e-https-aprovando-pedidos) também, e ele só existe depois do `npm run remote:setup`.
-- **Sem credenciais:** o Habblaud não lê senhas nem tokens de acesso. A fonte do Grok Build nunca abre `config.toml`, arquivo de auth ou chave em `~/.grok`. Do `.claude.json` de cada conta aproveita só o
+- **Sem credenciais:** o Maki Studio não lê senhas nem tokens de acesso. A fonte do Grok Build nunca abre `config.toml`, arquivo de auth ou chave em `~/.grok`. Do `.claude.json` de cada conta aproveita só o
   e-mail, a organização e o cache do `/usage`; o uso ao vivo vem do mod (ou do tap de statusline).
 - **Segredos mascarados:** tokens e senhas com formato conhecido (`Bearer`, `-u usuário:senha`, `TOKEN=`, chaves
   `sk-…`, `ghp_…`, `AKIA…`, JWTs, senhas em URLs) viram `***` antes de chegar ao navegador, sempre antes de qualquer
@@ -1226,7 +1229,7 @@ organização) são lidos no host pelo `docker:up` e passados ao container.
 - **Protegido contra sites maliciosos:** o servidor recusa endereços que não sejam `localhost`/IP (DNS rebinding) e
   `POST` vindos de outras origens (CSRF), e não deixa a página ser embutida em outros sites.
 - **Terminal só local:** a conversa completa das sessões (e o histórico das sessões encerradas, com os
-  títulos) só sai do servidor com o Habblaud acessível apenas pelo próprio computador (`HABBLAUD_HOST` local no Node;
+  títulos) só sai do servidor com o Maki Studio acessível apenas pelo próprio computador (`HABBLAUD_HOST` local no Node;
   `HABBLAUD_BIND` local no Docker) — não há como
   ligá-lo com a porta exposta — e cada pedido precisa vir por `localhost`/`127.0.0.1`: IPs da rede e nomes de
   `HABBLAUD_ALLOWED_HOSTS` (proxies, túneis) são recusados. Segredos são mascarados e textos longos truncados antes
@@ -1238,7 +1241,7 @@ organização) são lidos no host pelo `docker:up` e passados ao container.
 - **Responder pelo escritório, só local:** aprovar ou recusar age sobre as sessões, então segue a mesma trava do
   terminal (bind local, `Host` local, nada de proxies ou túneis) e só existe com o hook de permissão (o do plugin
   `habblaud-permissoes` ou o do jeito antigo) instalado por você. As respostas exigem JSON e origem local (um site
-  aberto no navegador não consegue mandá-las), o hook só fala com `127.0.0.1` e, na dúvida — Habblaud fora do ar,
+  aberto no navegador não consegue mandá-las), o hook só fala com `127.0.0.1` e, na dúvida — Maki Studio fora do ar,
   erro, tempo esgotado —, sai sem decidir: vale o terminal. O comando completo ou o diff só saem do servidor para
   quem abriu a página pelo próprio computador. "Sempre permitir" só aplica uma regra que o próprio Claude Code sugeriu
   para aquele pedido. Atenção: qualquer programa ou pessoa que consiga abrir `http://localhost:4747` nesta máquina
@@ -1258,7 +1261,7 @@ organização) são lidos no host pelo `docker:up` e passados ao container.
   terminais. Segue a mesma trava do terminal (bind local, `Host` local, nada de proxies ou túneis) e cada pedido
   precisa vir do próprio computador, com origem local (um site aberto no navegador não consegue mandar). Mesmo assim,
   **qualquer programa desta máquina** que fale com `http://localhost:4747` — inclusive um agente rodando um comando —
-  ganha esse poder. Antes de encerrar um processo de fora, o Habblaud confere no registro de sessões e no sistema que
+  ganha esse poder. Antes de encerrar um processo de fora, o Maki Studio confere no registro de sessões e no sistema que
   aquele PID ainda é aquele Claude Code (mesmo início e executável). Em computadores compartilhados ou com agentes
   rodando sem supervisão, deixe desligado.
 - **Celular com login, opt-in:** só existe depois do `npm run remote:setup`. Uma segunda porta com HTTPS (uma CA local
@@ -1278,22 +1281,22 @@ organização) são lidos no host pelo `docker:up` e passados ao container.
   e o servidor responde `403`. As mudanças exigem JSON e origem local. `HABBLAUD_TERMINAL=0` desliga junto.
 - **Estatísticas do Meu dia:** só números agregados (tempo por status, contagens, tokens, custo) com nomes de projeto,
   conta e agente, guardados em `HABBLAUD_DATA_DIR/stats/` por 30 dias — nada da conversa.
-- **Codex:** o Habblaud lê só as conversas (`sessions/`, `archived_sessions/`), os nomes delas
+- **Codex:** o Maki Studio lê só as conversas (`sessions/`, `archived_sessions/`), os nomes delas
   (`session_index.jsonl`) e as travas das sessões abertas (`thread-writer-locks/`), que ele só sonda, sem nunca
   travar; no Docker, só esses itens são montados, somente leitura. Nunca lê o `auth.json`, o `config.toml`, o ambiente
   do shell (`shell_snapshots/`), o histórico de prompts, os logs nem os bancos do Codex, e não mostra os ids da conta
   ChatGPT. O `npm run codex:install` só acrescenta grupos no `hooks.json` (com backup; os de outros apps ficam no mesmo
   lugar) e grava `~/.habblaud/codex-hook.json`; a aprovação dos hooks é sempre sua, em `/hooks`. Os hooks só falam com
   `127.0.0.1` e só aceitam uma decisão que traga a prova da chave local `~/.habblaud/codex-hook.key` (fora da pasta do
-  Codex): quem ocupar a porta com o Habblaud parado não aprova nada. Para o canal paralelo, o Habblaud roda
+  Codex): quem ocupar a porta com o Maki Studio parado não aprova nada. Para o canal paralelo, o Maki Studio roda
   `codex app-server daemon version` e `codex app-server proxy` com a pasta da conta: só se junta a um daemon que já
   está rodando e a conversas que ele já tem carregadas, nunca inicia nem configura o daemon nem carrega uma conversa, e
   o canal não grava nada na pasta do Codex. Fora o `codex:install`, a
   única escrita lá é a do próprio Codex: o `codex queue` que entrega uma mensagem guarda a fila no estado dele (só
   quando você manda uma). As mensagens ao Codex têm o mesmo aviso das do Claude Code: qualquer programa desta máquina
-  que fale com o Habblaud consegue deixar uma mensagem na fila de uma sessão. Para o uso do plano, o hook roda
+  que fale com o Maki Studio consegue deixar uma mensagem na fila de uma sessão. Para o uso do plano, o hook roda
   `codex app-server` com a pasta da sessão e pergunta `account/rateLimits/read`: quem consulta a OpenAI é o próprio
-  Codex, com o login dele, e o hook manda ao Habblaud só as janelas, os percentuais, o plano e se o limite foi
+  Codex, com o login dele, e o hook manda ao Maki Studio só as janelas, os percentuais, o plano e se o limite foi
   atingido (nenhum id de conta nem token).
 - **O que aparece na tela:** resumos das atividades (ferramenta, arquivo, comando ou consulta), títulos das sessões,
   tarefas e estatísticas (e, no terminal, a conversa). Não exponha a porta em redes em que você não
@@ -1331,7 +1334,7 @@ No console do navegador, `habblaud.world.debug` tem ferramentas para testar cena
 
 **Timelapse só com dados fictícios** (ex.: para gravar um GIF): `npm run demo:timeline` roda o simulador do modo
 demonstração offline e grava um dia inteiro (por padrão, ontem das 9h às 19h, com manhã cheia, almoço mais vazio e
-pico à tarde) em `<tmp>/habblaud-demo/timeline/`. Depois suba um Habblaud que só leia essa pasta e não mostre as suas
+pico à tarde) em `<tmp>/habblaud-demo/timeline/`. Depois suba um Maki Studio que só leia essa pasta e não mostre as suas
 sessões, e abra o Timelapse:
 
 ```bash
@@ -1351,7 +1354,7 @@ trabalho, anote as mudanças em "Não lançado". Para lançar:
    atualize os links do fim. O `npm test` falha se a versão do `package.json` não tiver seção.
 3. Faça o merge na `main` e rode `npm run release` (precisa do [`gh`](https://cli.github.com/) autenticado; `-- --dry-run`
    só mostra as notas). O script cria a tag `v0.3.0` e a release com o texto da seção. A partir daí, quem usa o
-   Habblaud vê o selo **Nova versão**.
+   Maki Studio vê o selo **Nova versão**.
 
 ## Solução de problemas
 
@@ -1388,7 +1391,7 @@ instalação, rode `/reload-plugins`; o `/plugin` mostra, embaixo das abas, os m
 <details>
 <summary><b>"A porta 4747 já está em uso"</b></summary>
 
-Outro Habblaud (Node ou Docker) já está rodando. Pare-o (`npm run docker:down`, ou Ctrl+C no terminal do
+Outro Maki Studio (Node ou Docker) já está rodando. Pare-o (`npm run docker:down`, ou Ctrl+C no terminal do
 `npm start`) ou use outra porta: `HABBLAUD_PORT=4848 npm run docker:up` (Docker) ou `HABBLAUD_PORT=4848 npm start`
 (Node).
 
@@ -1407,7 +1410,7 @@ para abrir por um nome (ex.: `meu-mac.local`), acrescente `HABBLAUD_ALLOWED_HOST
 <details>
 <summary><b>O terminal não abre</b></summary>
 
-O terminal só existe com o Habblaud acessível apenas pelo próprio computador. Confira se o `.env` não tem
+O terminal só existe com o Maki Studio acessível apenas pelo próprio computador. Confira se o `.env` não tem
 `HABBLAUD_BIND=0.0.0.0` (ou, no modo Node, se não usou `HABBLAUD_HOST=0.0.0.0`) nem `HABBLAUD_TERMINAL=0`, e abra por
 `http://localhost:4747` (pelo IP da rede ou por um nome de `HABBLAUD_ALLOWED_HOSTS` ele é recusado). No Docker, um container
 criado antes desse recurso precisa ser recriado: `npm run docker:up`. O log de inicialização (`npm run docker:logs`)
@@ -1419,10 +1422,10 @@ diz se o terminal está ligado e, se não estiver, por quê.
 <summary><b>O pedido de permissão (ou a pergunta) não aparece no escritório</b></summary>
 
 Rode `npm run mod:status`: ele diz, por conta, se o plugin `habblaud-permissoes` está instalado e ligado (e se
-sobrou o hook antigo junto, o que faria dois responderem) e se o Habblaud está respondendo pedidos. No jeito antigo,
+sobrou o hook antigo junto, o que faria dois responderem) e se o Maki Studio está respondendo pedidos. No jeito antigo,
 `npm run hooks:status` diz se o hook está instalado e apontando para esta pasta. O pedido só é desviado com alguma
-página do Habblaud aberta por `http://localhost` (ou `127.0.0.1`) e com o terminal ligado (mesma trava). Sessões
-abertas antes da instalação carregam o plugin com `/reload-plugins` (ou ao reabrir). No jeito antigo, se o Habblaud
+página do Maki Studio aberta por `http://localhost` (ou `127.0.0.1`) e com o terminal ligado (mesma trava). Sessões
+abertas antes da instalação carregam o plugin com `/reload-plugins` (ou ao reabrir). No jeito antigo, se o Maki Studio
 usa outra porta, reinstale com `npm run hooks:install -- --port <porta>`. Para as perguntas do agente, o plugin
 precisa ser o da 0.6.0 ou mais novo: rode `npm run mod:install` depois de atualizar.
 
@@ -1431,7 +1434,7 @@ precisa ser o da 0.6.0 ou mais novo: rode `npm run mod:install` depois de atuali
 <details>
 <summary><b>O Codex não aparece no escritório (ou aparece com atraso)</b></summary>
 
-O log de inicialização (`npm run docker:logs`) diz quantas contas do Codex o Habblaud achou; se for nenhuma, aponte a
+O log de inicialização (`npm run docker:logs`) diz quantas contas do Codex o Maki Studio achou; se for nenhuma, aponte a
 pasta com `HABBLAUD_CODEX_DIRS` (e rode `npm run docker:up` de novo: no Docker, só as pastas que existiam no
 `docker:up` são montadas). Sem os hooks, o Codex aparece pelos arquivos dele, que só são gravados depois de cada passo:
 rode `npm run codex:install`, **aprove os hooks em `/hooks` no Codex** e confira com `npm run codex:status`. O Codex roda
@@ -1450,12 +1453,12 @@ terminal desligado). Sem o binário do Codex, o log avisa; no Windows, ele preci
 `codex.cmd`/`codex.ps1` do npm não servem): aponte `HABBLAUD_CODEX_BIN` para o executável nativo. "O app-server não
 ficou pronto" no log quer dizer que a ligação ao daemon não ficou pronta em 15 segundos ou foi recusada; "a conexão
 com o app-server caiu (o daemon não responde)", que o daemon passou mais de 10 segundos sem responder. Nos dois casos
-os pedidos vão pelo hook e o Habblaud tenta de novo; um `thread/resume` que falha também deixa uma linha, uma por
+os pedidos vão pelo hook e o Maki Studio tenta de novo; um `thread/resume` que falha também deixa uma linha, uma por
 conversa. Um pedido em que o Codex não oferece nenhuma resposta que o escritório saiba dar (aprovar, aprovar na
 sessão, recusar; por exemplo, só `cancel`) fica só no terminal, e o log diz isso. Nos demais clientes do Codex, o
 pedido passa pelo hook: confira com `npm run codex:status`, aprove os hooks em `/hooks` (no Windows, de novo depois de
-um `codex:install` que trocou o comando) e deixe uma página do Habblaud aberta por `http://localhost`; passado o prazo
-do hook, o cartão desliga os botões. Depois de atualizar o Habblaud, reinicie-o: o hook novo só decide com a prova da
+um `codex:install` que trocou o comando) e deixe uma página do Maki Studio aberta por `http://localhost`; passado o prazo
+do hook, o cartão desliga os botões. Depois de atualizar o Maki Studio, reinicie-o: o hook novo só decide com a prova da
 chave `~/.habblaud/codex-hook.key`, que um servidor antigo não manda. No Docker, rode `npm run docker:up` de novo (ele
 cria a chave e a monta no container); com `HABBLAUD_HOOK_DEBUG=1`, o hook conta no stderr o que fez.
 
@@ -1465,11 +1468,11 @@ cria a chave e a monta no container); com `HABBLAUD_HOOK_DEBUG=1`, o hook conta 
 <summary><b>A caixa de mensagem não aparece (ou fica na fila)</b></summary>
 
 A caixa só aparece para agentes principais cuja sessão tem o plugin `habblaud-mensagens` conectado: rode
-`npm run mod:status` (diz, por conta, se o plugin está instalado e se o Habblaud está com as mensagens ligadas) e, nas
+`npm run mod:status` (diz, por conta, se o plugin está instalado e se o Maki Studio está com as mensagens ligadas) e, nas
 sessões abertas antes da instalação, `/reload-plugins`. Sem o plugin, os detalhes do agente mostram a dica de
 instalação. As mensagens seguem a trava do terminal e `HABBLAUD_MENSAGENS=0` as desliga; o log de inicialização
 (`npm run docker:logs`) diz se estão ligadas e, se não estiverem, por quê. Uma mensagem que fica **na fila** e falha
-com "a sessão não buscou a mensagem" quer dizer que a sessão parou de perguntar ao Habblaud (fechou, ou o plugin foi
+com "a sessão não buscou a mensagem" quer dizer que a sessão parou de perguntar ao Maki Studio (fechou, ou o plugin foi
 desligado).
 
 </details>
@@ -1478,7 +1481,7 @@ desligado).
 <summary><b>No Docker, uma sessão fechada continua no escritório</b></summary>
 
 Acontece se o Claude Code foi encerrado à força sem apagar o próprio registro em `sessions/` (no Docker não dá para
-conferir se o processo ainda existe). Rodando com Node (`npm start`), o Habblaud confere os processos e isso não
+conferir se o processo ainda existe). Rodando com Node (`npm start`), o Maki Studio confere os processos e isso não
 acontece.
 
 </details>
@@ -1501,14 +1504,14 @@ O Docker Desktop só compartilha algumas pastas do Mac com os containers (por pa
 
 ## Aviso
 
-O Habblaud é um projeto independente, **não afiliado, patrocinado nem endossado pela Anthropic**. "Claude" e
+O Maki Studio é um projeto independente, **não afiliado, patrocinado nem endossado pela Anthropic**. "Claude" e
 "Claude Code" são marcas da Anthropic, usadas aqui só para descrever com o que o projeto funciona.
 
-Para mostrar os agentes, o Habblaud lê apenas arquivos locais que o próprio Claude Code grava na sua máquina
+Para mostrar os agentes, o Maki Studio lê apenas arquivos locais que o próprio Claude Code grava na sua máquina
 (registros das sessões abertas, transcripts e configurações das contas). Esse formato não é documentado e pode mudar entre versões do Claude Code:
-depois de uma atualização, o Habblaud pode deixar de funcionar, total ou parcialmente, até ser ajustado.
+depois de uma atualização, o Maki Studio pode deixar de funcionar, total ou parcialmente, até ser ajustado.
 
-O Habblaud também não tem vínculo com a OpenAI; "Codex" é marca da OpenAI. Do Codex, ele lê os arquivos que o próprio
+O Maki Studio também não tem vínculo com a OpenAI; "Codex" é marca da OpenAI. Do Codex, ele lê os arquivos que o próprio
 Codex grava e conversa com o servidor em segundo plano dele (o app-server), dois formatos sem documentação oficial
 estável: o mesmo aviso vale para as atualizações do Codex.
 
@@ -1526,7 +1529,7 @@ para uma roda (sozinho, continua na pipoca) e leva a ampulheta junto; quando o c
 um pedido novo para alguém —, ele avisa a turma ("Opa, me chamaram! 🏃") e corre de volta para a mesa.
 
 <p align="center">
-  <img src="docs/screenshots/social-lounge.gif" width="816" alt="Lounge do Habblaud com três rodas ao mesmo tempo: três colegas no sofá vendo futebol na TV (a tela pisca GOL), uma partida de pingue-pongue com torcida e um duelo nos fliperamas com provocações nos balões" />
+  <img src="docs/screenshots/social-lounge.gif" width="816" alt="Lounge do Maki Studio com três rodas ao mesmo tempo: três colegas no sofá vendo futebol na TV (a tela pisca GOL), uma partida de pingue-pongue com torcida e um duelo nos fliperamas com provocações nos balões" />
 </p>
 
 ### As rodas
@@ -1588,7 +1591,7 @@ Cada ganho aparece como "+🪙10" sobre a cabeça; as partidas e apostas entram 
 e o extrato ficam salvos no navegador (cada navegador tem a sua economia: as apostas são sorteadas ali) e são
 esquecidos três dias depois de o agente sair.
 
-> Tudo isso é encenação do Habblaud: nada muda nos agentes do Claude Code, que continuam trabalhando normalmente.
+> Tudo isso é encenação do Maki Studio: nada muda nos agentes do Claude Code, que continuam trabalhando normalmente.
 
 ---
 

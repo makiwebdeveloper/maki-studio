@@ -77,7 +77,7 @@ describe('hooks-install.ts (funções puras)', () => {
     const upd = planInstall(old, entry);
     expect(upd.action === 'install' && upd.settings).toEqual({ hooks: { PermissionRequest: [{ matcher: '*', hooks: [entry] }] } });
     expect(upd.message).toMatch(/atualizado/);
-    expect(planUninstall(old)).toEqual({ action: 'uninstall', settings: {}, message: 'hook do Habblaud removido' });
+    expect(planUninstall(old)).toEqual({ action: 'uninstall', settings: {}, message: 'hook do Maki Studio removido' });
   });
 
   it('o caminho do nome antigo (mod/codetown-permissoes/, até a 0.3.2) também é "nosso": install troca, uninstall tira', () => {
@@ -94,7 +94,7 @@ describe('hooks-install.ts (funções puras)', () => {
     expect(planUninstall(old)).toEqual({
       action: 'uninstall',
       settings: { model: 'opus', hooks: { PermissionRequest: [{ matcher: '*', hooks: [{ type: 'command', command: 'meu-hook' }] }] } },
-      message: 'hook do Habblaud removido',
+      message: 'hook do Maki Studio removido',
     });
   });
 
@@ -175,7 +175,7 @@ describe('hooks-install.ts (arquivos, HOME falso)', () => {
     const text = out.join('\n');
     // Caminho entre aspas simples quando tem `\` (Windows): ver quotePath.
     expect(text).toMatch(/\.claude \(.*\): instalado \(.*permission-hook\.mjs["'] --port 4851; tempo limite 330 s\)/);
-    expect(text).toContain('Habblaud em http://127.0.0.1:4851: respondendo pedidos de permissão');
+    expect(text).toContain('Maki Studio em http://127.0.0.1:4851: respondendo pedidos de permissão');
     out = [];
     await exec('status', { port: 4851 });
     expect(out.join('\n')).toContain('fora do ar');

@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { parseOpenCodeConfig } from './config';
+import { findRoot, parseOpenCodeConfig } from './config';
 
 let dirs: string[] = [];
 afterEach(() => {
@@ -59,4 +59,9 @@ describe('parseOpenCodeConfig', () => {
       expect(r.warning, url).toContain('HABBLAUD_OPENCODE_URL recusada');
     }
   });
+});
+
+it('localiza a raiz do pacote a partir do bundle de produção', () => {
+  const root = join(import.meta.dirname, '..');
+  expect(findRoot(join(root, 'dist', 'server'))).toBe(root);
 });
