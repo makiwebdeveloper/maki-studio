@@ -18,6 +18,10 @@ do meio (0.**3**.0).
 
 - **Atalho para o escritório no macOS.** O Maki Studio Web inicia o servidor local e abre o escritório no navegador padrão com um clique. O servidor iniciado pelo atalho encerra 30 segundos após a última aba do escritório desconectar.
 
+### Corrigido
+
+- **Idioma das atividades no atalho do macOS.** O servidor iniciado pelo Maki Studio Web usa inglês por padrão, respeitando `HABBLAUD_LANG` quando configurado explicitamente.
+
 ## [1.0.11] - 2026-12-16
 
 ### Adicionado

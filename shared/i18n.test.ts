@@ -55,6 +55,13 @@ describe('i18n', () => {
     expect(serverLocale({}, 'es-AR')).toBe('es');
   });
 
+  it('atalho do macOS: inglês por padrão, com preferência explícita preservada', () => {
+    expect(serverLocale({ HABBLAUD_WEB_LAUNCHER: '1' }, 'en-US')).toBe('en');
+    expect(serverLocale({ HABBLAUD_WEB_LAUNCHER: '1', LANG: 'pt_BR.UTF-8' })).toBe('en');
+    expect(serverLocale({ HABBLAUD_WEB_LAUNCHER: '1', HABBLAUD_LANG: 'fr' })).toBe('fr');
+    expect(serverLocale({ HABBLAUD_WEB_LAUNCHER: '0' }, 'en-US')).toBe('pt-BR');
+  });
+
   it('inglês e espanhol traduzem e usam o formato de data do idioma', () => {
     setLocale('en');
     expect(intlLocale()).toBe('en-US');

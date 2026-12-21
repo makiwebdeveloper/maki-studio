@@ -4,8 +4,8 @@
 //
 // Escolha do idioma (uma vez, ao carregar este módulo):
 // - navegador: preferência salva (Configurações > Idioma), senão os idiomas do navegador;
-// - servidor: HABBLAUD_LANG, senão o idioma do sistema (LC_ALL / LC_MESSAGES / LANG / Intl), menos o inglês (ver
-//   serverLocale).
+// - servidor: HABBLAUD_LANG, senão inglês no atalho do macOS ou o idioma do sistema (LC_ALL / LC_MESSAGES /
+//   LANG / Intl), menos o inglês (ver serverLocale).
 // Os textos de atividade são montados pelo servidor, então seguem o idioma do servidor.
 import { brandText } from './brand';
 import { DICTIONARIES } from './locales/all';
@@ -46,11 +46,13 @@ export function normalizeLocale(v: string | null | undefined): Locale | undefine
  * Idioma do servidor (atividades, avisos, logs). HABBLAUD_LANG vale para qualquer idioma. Do sistema (LC_ALL,
  * LC_MESSAGES, LANG e, por último, o Intl) vale francês, espanhol ou português, mas não o inglês: muitas máquinas e
  * containers vêm em inglês por padrão (en_US, ou o en-US do Node sem LANG), mesmo para quem usa outra língua, e o
- * escritório mudaria de idioma sozinho. Para o servidor em inglês: HABBLAUD_LANG=en.
+ * escritório mudaria de idioma sozinho. O atalho do macOS usa inglês por padrão. Para outros modos de execução,
+ * o servidor em inglês usa HABBLAUD_LANG=en.
  */
 export function serverLocale(env: Record<string, string | undefined>, intl?: string): Locale {
   const own = normalizeLocale(env.HABBLAUD_LANG);
   if (own) return own;
+  if (env.HABBLAUD_WEB_LAUNCHER === '1') return 'en';
   for (const v of [env.LC_ALL, env.LC_MESSAGES, env.LANG, intl]) {
     const n = normalizeLocale(v);
     if (n && n !== 'en') return n;
