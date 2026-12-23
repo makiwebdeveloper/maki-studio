@@ -6,6 +6,7 @@
 // só o ícone ou é descartado) e DESENHADOS em ordem crescente (o mais importante fica por cima).
 import { APP_NAME } from '../../../../shared/brand';
 import { TILE } from '../../art/api';
+import { displayedAgentName } from '../../worker-names';
 import type { WorldOptions } from '../api';
 import type { Camera } from '../camera';
 import { COL_W, CORRIDOR_Y, SOUTH_Y } from '../constants';
@@ -345,7 +346,8 @@ export class Overlay {
       const hovered = sel.hover === ch.id;
       // o visitante (cena Visita) sempre com o nome e o crachá
       const visitor = ch === this.sim.visitor;
-      const labeled = selected || hovered || ch.mode === 'wait' || showAll || visitor;
+      const supervisor = ch === this.sim.supervisor;
+      const labeled = selected || hovered || ch.mode === 'wait' || showAll || visitor || supervisor;
       const above = labeled && this.labelAbove(ch);
       const b = this.bubbleFor(ch, head, now, opts, selected, hovered);
       if (b) {
@@ -353,7 +355,7 @@ export class Overlay {
         items.push(b);
       }
       if (labeled) {
-        const prio = selected ? 100 : hovered ? 95 : visitor ? 92 : ch.mode === 'wait' ? 90 : ch.info.kind === 'main' ? 50 : 40;
+        const prio = selected ? 100 : hovered ? 95 : visitor || supervisor ? 92 : ch.mode === 'wait' ? 90 : ch.info.kind === 'main' ? 50 : 40;
         let l = this.labelPool[this.nl];
         if (!l) this.labelPool[this.nl] = l = { type: 'label', ch, head, prio, above, compact: false, x: 0, y: 0, w: 0, h: 0 };
         else {
@@ -442,8 +444,8 @@ export class Overlay {
       const anim = room ? buildAnim(room.phase, room.progress(now)) : null;
       // texto da placa quando ela fica grande o bastante para ler; senão, o nome flutuante
       const rect = this.renderer.signRect(vis);
-      const text = room ? room.info.name : vis.id === 'core:recepcao' ? APP_NAME : null;
-      const readable = !!rect && rect.h * zoom >= SIGN_MIN_PX;
+      const text = room ? room.info.name : vis.layout.signLabel ?? (vis.id === 'core:recepcao' ? APP_NAME : null);
+      const readable = !!rect && rect.h * zoom >= (vis.sign?.variant === 'warehouse' && !room ? 9 : SIGN_MIN_PX);
       if (readable && rect && text && (!anim || anim.sign >= 1)) {
         const ax = this.sx(rect.x);
         const ay = this.sy(rect.y);
@@ -454,7 +456,7 @@ export class Overlay {
           this.place(ax, ay, w, h);
         }
       }
-      if (room ? readable : zoom >= 1.4) continue;
+      if (room ? readable : vis.layout.signLabel ? readable && !vis.layout.zoneLabel : zoom >= 1.4) continue;
       const cx = this.sx((r.x + r.w / 2) * TILE);
       const cy = this.sy(r.y * TILE + 6);
       if (cx < -200 || cx > vw + 200 || cy < -40 || cy > vh + 40) continue;
@@ -462,8 +464,9 @@ export class Overlay {
         // endereço antigo de uma mudança: o nome já está na sala nova
         if (!room.present || room.ghost || (anim && anim.walls < 0.6)) continue;
         this.drawRoomPill(room, cx, cy, colW - 8, now);
-      } else if (CORE_NAMES[vis.id]) {
-        this.drawCorePill(CORE_NAMES[vis.id], cx, cy, colW - 8);
+      } else {
+        const name = vis.layout.zoneLabel ?? vis.layout.signLabel ?? CORE_NAMES[vis.id];
+        if (name) this.drawCorePill(name, cx, cy, colW - 8);
       }
     }
   }
@@ -663,7 +666,8 @@ export class Overlay {
     // fala das rodas (convite, papo, torcida, aposta): curta e por cima da atividade recente
     if (ch.sayText && now < ch.sayUntil && !ch.leaving) {
       const a = Math.min(1, (now - ch.sayAt) / 120, (ch.sayUntil - now) / 300);
-      return this.takeBubble(ch, head, sayIcon(ch.sayText), ch.sayText, 'say', 55, a, ch.sayAt);
+      const supervisor = ch === this.sim.supervisor;
+      return this.takeBubble(ch, head, supervisor ? '📋' : sayIcon(ch.sayText), ch.sayText, 'say', supervisor ? 80 : 55, a, ch.sayAt);
     }
     const act = ch.info.activity;
     if (ch.mode === 'shell' && ch.shellSince > 0 && !ch.leaving) {
@@ -908,7 +912,7 @@ export class Overlay {
   private labelWidth(l: Label): { nameW: number; chipW: number; badgeW: number; codexW: number } {
     const ch = l.ch;
     const acc = this.sim.accounts.get(ch.info.account);
-    const nameW = this.measure(LABEL_FONT, ch.info.codexProfileName ?? ch.info.name);
+    const nameW = this.measure(LABEL_FONT, displayedAgentName(ch.info));
     const chipW = acc ? 13 : 0;
     const visitor = ch === this.sim.visitor;
     const badgeW = visitor ? this.measure(BADGE_FONT, visitorBadge()) + 7 : ch.info.kind === 'sub' && !l.compact ? this.measure(BADGE_FONT, 'SUB') + 7 : 0;
@@ -982,7 +986,7 @@ export class Overlay {
     }
     ctx.font = LABEL_FONT;
     ctx.fillStyle = '#f5f7fb';
-    ctx.fillText(ch.info.codexProfileName ?? ch.info.name, cx + 1, y + h / 2 + 0.5);
+    ctx.fillText(displayedAgentName(ch.info), cx + 1, y + h / 2 + 0.5);
     cx += nameW + 4;
     if (badgeW) {
       ctx.fillStyle = ch.appearance.lanyard ?? '#f2b33d';

@@ -93,6 +93,8 @@ export interface Appearance {
   facialHair?: 'none' | 'stubble' | 'beard' | 'mustache' | 'goatee';
   /** (Opcional, aditivo) Parte de baixo da roupa. Ausente = calça. */
   bottomStyle?: 'pants' | 'shorts' | 'skirt';
+  /** Colete refletivo usado na cena local do terminal. */
+  safetyVest?: 'orange' | 'lime';
 }
 
 export interface Rect {
@@ -189,7 +191,14 @@ export type FurnitureKind =
   | 'sink' // 1x1 pia com gabinete (encostada na parede norte; use 'mirror' na parede acima).
   // --- recepção
   | 'reception_desk' // 3x1 balcão de recepção.
-  | 'bench'; // 2x1 banco de espera (assento, olhando para baixo).
+  | 'bench' // 2x1 banco de espera (assento, olhando para baixo).
+  | 'warehouse_sorter'
+  | 'warehouse_rail'
+  | 'warehouse_stairs'
+  | 'warehouse_pallet'
+  | 'warehouse_cage'
+  | 'warehouse_dock'
+  | 'warehouse_light';
 
 export interface FurnitureDef {
   mount: 'floor' | 'wall';
@@ -242,7 +251,7 @@ export const FURNITURE: Readonly<Record<FurnitureKind, FurnitureDef>> = {
   light_switch: { mount: 'wall', footprint: { w: 1, h: 0 }, blocks: false, variants: ['on', 'off'] },
   elevator: { mount: 'wall', footprint: { w: 2, h: 0 }, blocks: false, states: 5 },
   door_frame: { mount: 'wall', footprint: { w: 2, h: 0 }, blocks: false },
-  sign: { mount: 'wall', footprint: { w: 3, h: 0 }, blocks: false },
+  sign: { mount: 'wall', footprint: { w: 3, h: 0 }, blocks: false, variants: ['office', 'warehouse'] },
   mirror: { mount: 'wall', footprint: { w: 1, h: 0 }, blocks: false },
   shelf_wall: { mount: 'wall', footprint: { w: 2, h: 0 }, blocks: false },
   counter: { mount: 'floor', footprint: { w: 1, h: 1 }, blocks: true, variants: ['plain', 'drawers'] },
@@ -263,6 +272,13 @@ export const FURNITURE: Readonly<Record<FurnitureKind, FurnitureDef>> = {
   sink: { mount: 'floor', footprint: { w: 1, h: 1 }, blocks: true },
   reception_desk: { mount: 'floor', footprint: { w: 3, h: 1 }, blocks: true },
   bench: { mount: 'floor', footprint: { w: 2, h: 1 }, blocks: false, seat: true },
+  warehouse_sorter: { mount: 'floor', footprint: { w: 4, h: 1 }, blocks: true },
+  warehouse_rail: { mount: 'floor', footprint: { w: 2, h: 1 }, blocks: true },
+  warehouse_stairs: { mount: 'floor', footprint: { w: 2, h: 1 }, blocks: false },
+  warehouse_pallet: { mount: 'floor', footprint: { w: 2, h: 1 }, blocks: true },
+  warehouse_cage: { mount: 'floor', footprint: { w: 2, h: 1 }, blocks: true },
+  warehouse_dock: { mount: 'wall', footprint: { w: 4, h: 0 }, blocks: false },
+  warehouse_light: { mount: 'wall', footprint: { w: 3, h: 0 }, blocks: false },
 };
 
 export type FloorKind =
@@ -273,6 +289,7 @@ export type FloorKind =
   | 'concrete' // corredor (cimento queimado/polido)
   | 'marble' // recepção
   | 'grass' // área externa
+  | 'snow' // neve acumulada na área externa
   | 'sidewalk' // calçada externa
   | 'street'; // rua externa (faixas desenhadas pelo render se quiser)
 

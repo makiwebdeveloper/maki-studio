@@ -61,7 +61,7 @@ export interface SlotShell {
   props: ExteriorProp[];
 }
 
-export function layoutExterior(cols: number): ExteriorLayout {
+export function layoutExterior(cols: number, winter = false): ExteriorLayout {
   const w = cols * COL_W;
   const bounds: TileRect = { x: -EXT_WEST, y: -EXT_NORTH, w: w + EXT_WEST + EXT_EAST, h: BUILDING_H + EXT_NORTH + EXT_SOUTH };
   const px = (t: number) => t * TILE;
@@ -69,7 +69,7 @@ export function layoutExterior(cols: number): ExteriorLayout {
   const props: ExteriorProp[] = [];
   const rng = mulberry32(0xc0de + cols);
 
-  floors.push({ kind: 'grass', x: px(bounds.x), y: px(bounds.y), w: px(bounds.w), h: px(bounds.h), seed: 11 });
+  floors.push({ kind: winter ? 'snow' : 'grass', x: px(bounds.x), y: px(bounds.y), w: px(bounds.w), h: px(bounds.h), seed: 11 });
   // calçada em volta do prédio
   const south = BUILDING_H;
   floors.push({ kind: 'sidewalk', x: px(bounds.x), y: px(south + 2), w: px(bounds.w), h: px(2), seed: 12 });
@@ -110,7 +110,7 @@ export function layoutExterior(cols: number): ExteriorLayout {
     const col = Math.floor(x / COL_W);
     const lx = x - col * COL_W;
     const gate = col >= coreCols() && (lx === 6 || lx === 8) ? slotAt(col, 'south') : undefined;
-    props.push({ kind: (x / 2) % 3 === 1 ? 'flowers' : 'hedge', x: px(x) + TILE, y: px(south + 1) + 10, seed: x * 7 + 3, whenRoom: gate });
+    props.push({ kind: !winter && (x / 2) % 3 === 1 ? 'flowers' : 'hedge', x: px(x) + TILE, y: px(south + 1) + 10, seed: x * 7 + 3, whenRoom: gate });
   }
   for (let x = bounds.x + 4; x < bounds.x + bounds.w; x += 10) {
     props.push({ kind: 'lamp', x: px(x), y: px(south + 3) + 6, seed: x });
@@ -123,7 +123,8 @@ export function layoutExterior(cols: number): ExteriorLayout {
   }
   props.push({ kind: 'bench', x: px(-4), y: px(CORRIDOR_Y + 3) + 6, seed: 1 });
   // totem com a marca na entrada principal (oeste)
-  props.push({ kind: 'totem', x: px(-3) + 6, y: px(CORRIDOR_Y + 1), seed: 2 });
+  if (winter) props.push({ kind: 'dhl_totem', x: px(-4.5), y: px(south + 1), seed: 2 });
+  else props.push({ kind: 'totem', x: px(-3) + 6, y: px(CORRIDOR_Y + 1), seed: 2 });
 
   const { lanes, streetY, streetH } = streetGeometry(cols);
   return { bounds, floors, props, lanes, streetY, streetH };

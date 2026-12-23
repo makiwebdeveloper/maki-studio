@@ -13,6 +13,10 @@ do meio (0.**3**.0).
 ### Alterado
 
 - **Maki Studio.** O escritório, as notificações, o app na tela de início e a documentação adotam a marca do fork.
+- **Terminal DHL Freight de Västberga.** O escritório local vira um galpão em pixel art, com docas, esteiras de roletes e agentes com coletes refletivos. Cada projeto ganha uma plataforma de triagem própria ao lado do corredor compartilhado.
+- **Inverno no terminal DHL.** Neve cobre o terreno e a vegetação ao redor do galpão, e furgões amarelos da DHL circulam junto aos demais veículos.
+- **Entrada e equipe do terminal DHL.** A entrada ganha o totem amarelo de Västberga. Nas configurações do escritório, uma lista local de nomes pode ser aplicada aos agentes.
+- **PETER.** O chefe de turno percorre os setores do terminal a pé e faz comentários em sueco e russo.
 
 ### Adicionado
 

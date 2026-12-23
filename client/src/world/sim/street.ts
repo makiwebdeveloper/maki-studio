@@ -12,6 +12,8 @@ import { canSpawn, CAR_DIMS, CAR_HALF, cruiseFor, pickKind, pullOffset, stepTraf
 export type ArrivalPhase = 'drive' | 'signal' | 'stopped' | 'closing' | 'merge';
 
 export interface StreetCar extends TrafficCar {
+  /** Pintura dos veículos de entrega no terminal local. */
+  livery?: 'dhl';
   half: number;
   /** Deslocamento lateral visual (px, ≤ 0): o carro encosta no meio-fio. */
   dy: number;
@@ -69,11 +71,13 @@ export class Street {
   private pending: string[] = [];
   private merges = new Map<StreetCar, Merge>();
   private nextAt = -Infinity;
+  private ambientCount = 0;
   private cols = columnsFor([]);
 
   constructor(
     private readonly rng: () => number = Math.random,
     private readonly ambient = true,
+    private readonly warehouseTraffic = false,
   ) {}
 
   /** Algum carro de chegada dentro da caixa (px do mundo): só esse pede quadros a mais. */
@@ -159,13 +163,19 @@ export class Street {
     if (!this.ambient || t < this.nextAt) return;
     this.nextAt = t + trafficInterval(this.hour, this.rng());
     const lane = g.lanes[Math.floor(this.rng() * g.lanes.length)];
-    const kind = pickKind(this.hour, this.rng());
+    const usualKind = pickKind(this.hour, this.rng());
+    const dhl = this.warehouseTraffic && this.ambientCount % 5 === 0;
+    const kind = dhl ? 'van' : usualKind;
     const cruise = cruiseFor(kind, this.rng());
     const color = Math.floor(this.rng() * CAR_COLOR_COUNT);
     // chamada pendente reserva a faixa leste; entrada ocupada: esse carro não vem
     if (lane.dir > 0 && this.pending.length) return;
     const x = lane.dir > 0 ? g.x0 : g.x1;
-    if (canSpawn(this.cars, lane.y, lane.dir, x, kind)) this.cars.push(this.make(kind, color, lane.y, lane.dir, x, cruise));
+    if (!canSpawn(this.cars, lane.y, lane.dir, x, kind)) return;
+    const car = this.make(kind, color, lane.y, lane.dir, x, cruise);
+    if (dhl) car.livery = 'dhl';
+    this.cars.push(car);
+    this.ambientCount++;
   }
 
   private spawnArrivals(g: ReturnType<typeof streetGeometry>): void {

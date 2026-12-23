@@ -3,6 +3,7 @@
 // responder, o terminal, a aprovação no lugar do modo de permissão, sem custo) e a dica dos hooks do Codex.
 import type { Activity, AgentInfo, FeedItem, RecentSession, RoomInfo, ShellJob, TaskItem } from '../../../shared/types';
 import { roomTheme } from '../art';
+import { displayedAgentName } from '../worker-names';
 import { createAvatarPlaceholder, updateAvatar } from './avatar';
 import { CharacterEditor } from './character-editor';
 import { contextView } from './context-usage';
@@ -557,7 +558,7 @@ class AgentView {
 
     updateAvatar(this.avatar, a, 'lg');
     setStyleVar(this.avatar, '--acc', account?.color ?? '#8b98b3');
-    setText(this.name, a.codexProfileName ?? a.name);
+    setText(this.name, displayedAgentName(a));
     setTitle(this.name, agentNameTip(a));
     this.character.render(a, !!live);
     setText(this.role, a.kind === 'sub' && a.codexProfileName ? tr('Subagente') : roleLabel(a));
@@ -998,7 +999,7 @@ class RoomView {
     setHidden(this.tasksSec.el, tp.total === 0);
     updateProgress(this.tasksBar, tp.completed, tp.total, tp.inProgress);
     setText(this.tasksSec.extra, `${tp.completed}/${tp.total}`);
-    this.tasks.sync(agents.flatMap((a) => a.tasks.map((task) => ({ task, owner: a.name, key: `${a.id}#${task.id}` }))));
+    this.tasks.sync(agents.flatMap((a) => a.tasks.map((task) => ({ task, owner: a.workerName ?? a.name, key: `${a.id}#${task.id}` }))));
 
     const feed = this.ctx.store.feed.filter((f) => f.roomId === r.id).slice(-ROOM_FEED_LIMIT).reverse();
     setHidden(this.feedSec.el, feed.length === 0);

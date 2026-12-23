@@ -60,6 +60,11 @@ export class AreaBuilder {
     return this;
   }
 
+  mark(lx: number, ly: number, w: number, h: number, color: string): this {
+    (this.area.markings ??= []).push({ x: Math.round(this.px(lx)), y: Math.round(this.py(ly)), w: Math.round(w * TILE), h: Math.round(h * TILE), color });
+    return this;
+  }
+
   /** Face da parede norte (2 tiles) entre lx e lx+w (tiles locais, aceita frações). */
   face(lx: number, w: number, style: WallStyle, doorways: { lx: number; w: number }[] = [], ly = 0): this {
     this.area.walls.push({ kind: 'face', x: this.px(lx), y: this.py(ly), w: w * TILE, style, doorways: this.doors(doorways) });

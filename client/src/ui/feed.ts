@@ -132,7 +132,7 @@ export class FeedPanel implements UiComponent {
     }
 
     const latest = pending[pending.length - 1] ?? visible[visible.length - 1];
-    setText(this.ticker, latest ? `${latest.agentName}: ${latest.activity.icon} ${latest.activity.text}` : '');
+    setText(this.ticker, latest ? `${this.ctx.agent(latest.agentId)?.workerName ?? latest.agentName}: ${latest.activity.icon} ${latest.activity.text}` : '');
     this.toggleBtn.innerHTML = open ? ICONS.chevronDown : ICONS.chevronUp;
     const label = open ? tr('Recolher feed ( ] )') : tr('Abrir feed ( ] )');
     setAttr(this.toggleBtn, 'aria-label', label);
@@ -222,10 +222,11 @@ export class FeedPanel implements UiComponent {
     const btn = li.firstElementChild as HTMLElement;
     const [time, avatar, who, chip, room, icon, text] = btn.children as unknown as HTMLElement[];
     const m = this.meta.get(f.agentId);
+    const name = this.ctx.agent(f.agentId)?.workerName ?? f.agentName;
     setText(time, formatClock(f.activity.at));
     setAttr(time, 'datetime', new Date(f.activity.at).toISOString());
     if (m) updateAvatar(avatar, m, 'xs');
-    setText(who, f.agentName);
+    setText(who, name);
     const acc = this.accountOf(f);
     updateAccountChip(chip, acc ? this.ctx.account(acc) : undefined, acc ?? '');
     setHidden(chip, !acc);
@@ -240,7 +241,7 @@ export class FeedPanel implements UiComponent {
     li.classList.toggle('is-shell-fail', done === 'fail');
     const present = !!this.ctx.agent(f.agentId);
     li.classList.toggle('is-gone', !present);
-    setTitle(btn, `${formatClock(f.activity.at)} · ${tr('{0} em {1}', [f.agentName, f.roomName])}\n${f.activity.text}${f.activity.detail ? `\n${f.activity.detail}` : ''}`);
+    setTitle(btn, `${formatClock(f.activity.at)} · ${tr('{0} em {1}', [name, f.roomName])}\n${f.activity.text}${f.activity.detail ? `\n${f.activity.detail}` : ''}`);
   }
 
   private metaFromStore(id: string): AgentMeta | undefined {

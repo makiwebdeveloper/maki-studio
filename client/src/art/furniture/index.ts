@@ -5,6 +5,7 @@ import { trim, type BufFurniture } from '../core/sprite';
 import * as C from './common';
 import * as O from './office';
 import * as W from './wall';
+import * as H from './warehouse';
 
 /** Quantas variações de detalhes (seed) cada kind tem; os demais ignoram a seed. */
 export const SEED_VARIATIONS: Partial<Record<FurnitureKind, number>> = {
@@ -84,7 +85,7 @@ function build(kind: FurnitureKind, variant: string | undefined, state: number, 
     case 'door_frame':
       return W.doorFrame();
     case 'sign':
-      return W.sign();
+      return W.sign(variant);
     case 'mirror':
       return W.mirror();
     case 'shelf_wall':
@@ -125,6 +126,20 @@ function build(kind: FurnitureKind, variant: string | undefined, state: number, 
       return C.receptionDesk(seed);
     case 'bench':
       return C.bench();
+    case 'warehouse_sorter':
+      return H.sorter();
+    case 'warehouse_rail':
+      return H.rail();
+    case 'warehouse_stairs':
+      return H.stairs();
+    case 'warehouse_pallet':
+      return H.pallet();
+    case 'warehouse_cage':
+      return H.cage();
+    case 'warehouse_dock':
+      return H.dock();
+    case 'warehouse_light':
+      return H.light();
   }
 }
 

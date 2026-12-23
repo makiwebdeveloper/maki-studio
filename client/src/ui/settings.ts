@@ -1,6 +1,8 @@
 // Configurações (popover): opções do escritório, avisos, modo demonstração e Sobre (versão). O Habblaud World tem a
 // janela própria (ui/world/world-dialog.ts); daqui só sai a dica do tema em Aparência, que também vai para o prédio.
 import { access, remoteLogout } from '../net/access';
+import { parseWorkerNames } from '../worker-names';
+import { NAME_MAX } from '../../../shared/appearance';
 import type { UiComponent, UiContext } from './context';
 import { h, iconButton, setAttr, setHidden, setText } from './dom';
 import { ICONS } from './icons';
@@ -108,6 +110,8 @@ export class SettingsPopover implements UiComponent {
   private about: AboutGroup;
   private demoBusy = false;
   private anchor: HTMLElement | null = null;
+  private readonly workerNames: HTMLTextAreaElement;
+  private readonly workerNamesStatus: HTMLElement;
 
   constructor(
     private ctx: UiContext,
@@ -122,6 +126,26 @@ export class SettingsPopover implements UiComponent {
       return r.row;
     };
     const flip = (key: BoolPref) => () => ctx.updatePrefs({ [key]: !ctx.prefs[key] } as Partial<UiPrefs>);
+    this.workerNames = h('textarea', {
+      class: 'ui-char__name ui-worker-names',
+      attrs: { id: 'ui-worker-names', rows: 4, spellcheck: 'false', 'aria-describedby': 'ui-worker-names-hint' },
+      on: { input: () => setText(this.workerNamesStatus, '') },
+    });
+    this.workerNames.value = ctx.prefs.workerNames.join('\n');
+    this.workerNamesStatus = h('span', { class: 'ui-set__hint', role: 'status' });
+    const workerRoster = h(
+      'div',
+      { class: 'ui-set ui-set--stack' },
+      h('label', { class: 'ui-set__label', attrs: { for: 'ui-worker-names' }, text: tr('Nomes da equipe DHL') }),
+      h('span', {
+        class: 'ui-set__hint',
+        attrs: { id: 'ui-worker-names-hint' },
+        text: tr('Um nome por linha, nesta ordem. Os demais agentes mantêm os nomes habituais. A lista fica neste navegador.'),
+      }),
+      this.workerNames,
+      h('button', { class: 'ui-btn ui-btn--sm', type: 'button', text: tr('Salvar nomes'), on: { click: () => this.saveWorkerNames() } }),
+      this.workerNamesStatus,
+    );
 
     this.bubbles = segmented<UiPrefs['bubbles']>(
       tr('Balões de atividade'),
@@ -232,6 +256,7 @@ export class SettingsPopover implements UiComponent {
         { class: 'ui-set-group' },
         h('h3', { text: tr('Escritório') }),
         sw('showNames', tr('Mostrar nomes'), tr('Etiqueta com o nome acima de cada personagem.'), flip('showNames')),
+        workerRoster,
         this.bubbles.row,
         this.liveliness.row,
         this.daylight.row,
@@ -310,6 +335,17 @@ export class SettingsPopover implements UiComponent {
   /** Com o popover aberto, os avisos recolhem (não aparecem por trás nem ao lado dele). */
   private syncRootClass(): void {
     this.ctx.root.classList.toggle('has-popover', this.isOpen);
+  }
+
+  private saveWorkerNames(): void {
+    const names = parseWorkerNames(this.workerNames.value.split(/\r?\n/));
+    if (!names) {
+      setText(this.workerNamesStatus, tr('Use até {0} caracteres por nome, sem caracteres de controle.', [NAME_MAX]));
+      return;
+    }
+    this.workerNames.value = names.join('\n');
+    this.ctx.updatePrefs({ workerNames: names });
+    setText(this.workerNamesStatus, tr('Lista de nomes salva.'));
   }
 
   private async logout(): Promise<void> {

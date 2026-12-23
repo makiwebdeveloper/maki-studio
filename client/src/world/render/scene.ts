@@ -225,6 +225,10 @@ export function buildAreaVis(art: ArtModule, layout: AreaLayout, room: RoomState
     }
   }
   if (layout.floorTint) tintFloor(fctx, px, layout.floorTint);
+  for (const mark of layout.markings ?? []) {
+    fctx.fillStyle = mark.color;
+    fctx.fillRect(mark.x, mark.y, mark.w, mark.h);
+  }
   for (const rug of layout.rugs) {
     const color = seasonalRugColor(theme, rug.color);
     try {

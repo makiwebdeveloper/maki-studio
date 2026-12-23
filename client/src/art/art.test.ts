@@ -573,14 +573,14 @@ describe('legibilidade das mesas, sofá e olhos', () => {
 });
 
 describe('pisos e paredes', () => {
-  const floors: FloorKind[] = ['carpet', 'wood', 'tile_check', 'tile_white', 'concrete', 'marble', 'grass', 'sidewalk', 'street'];
+  const floors: FloorKind[] = ['carpet', 'wood', 'tile_check', 'tile_white', 'concrete', 'marble', 'grass', 'snow', 'sidewalk', 'street'];
   it('blocos de piso são opacos e determinísticos', () => {
     for (const k of floors) {
       const a = floorChunk(k, 2, -1, { seed: 3, tint: '#c9d1dc', tint2: '#bdc6d3' });
       expect(a.countOpaque(), k).toBe(CHUNK_PX * CHUNK_PX);
       expect(floorChunk(k, 2, -1, { seed: 3, tint: '#c9d1dc', tint2: '#bdc6d3' }).data).toEqual(a.data);
     }
-    // Nove pisos, cada um desenhado duas vezes: no Windows, com a suíte inteira em paralelo, passa dos 5 s padrão.
+    // Cada piso é desenhado duas vezes e a suíte inteira em paralelo pode passar dos 5 s padrão.
   }, 30_000);
 
   it('a madeira continua entre blocos vizinhos (sem emenda na borda)', () => {

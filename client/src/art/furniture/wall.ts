@@ -323,20 +323,21 @@ export function doorFrame(): BufFurniture {
   return { base: s };
 }
 
-export function sign(): BufFurniture {
+export function sign(variant?: string): BufFurniture {
   const s = wallSheet(3);
   const b = s.buf;
   const x = 3;
   const y = -28;
   const w = 42;
-  const h = 11;
+  const industrial = variant === 'warehouse';
+  const h = industrial ? 15 : 11;
   const fr = ramp('#3a4256', 0.07);
   b.rect(x, y, w, h, fr.base);
   b.hline(x, x + w - 1, y, fr.lt);
   b.hline(x, x + w - 1, y + h - 1, fr.dd);
-  b.rect(x + 1, y + 1, w - 2, h - 2, '#f7f3e8');
-  b.hline(x + 1, x + w - 2, y + 1, '#ffffff');
-  b.hline(x + 1, x + w - 2, y + h - 2, '#e6e0cf');
+  b.rect(x + 1, y + 1, w - 2, h - 2, industrial ? '#ffca37' : '#f7f3e8');
+  b.hline(x + 1, x + w - 2, y + 1, industrial ? '#ffe782' : '#ffffff');
+  b.hline(x + 1, x + w - 2, y + h - 2, industrial ? '#d39826' : '#e6e0cf');
   // Parafusos.
   b.set(x + 2, y + 2, '#b9c0ca');
   b.set(x + w - 3, y + 2, '#b9c0ca');

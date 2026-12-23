@@ -50,6 +50,9 @@ export function floorChunk(kind: FloorKind, cx: number, cy: number, o: FloorOpts
   const x0 = cx * CHUNK_PX;
   const y0 = cy * CHUNK_PX;
   switch (kind) {
+    case 'snow':
+      paintSnow(b, x0, y0, o.seed);
+      break;
     case 'wood':
       paintWood(b, x0, y0, o.seed);
       break;
@@ -74,6 +77,20 @@ export function floorChunk(kind: FloorKind, cx: number, cy: number, o: FloorOpts
       b.oy = 0;
   }
   return b;
+}
+
+const SNOW_SHADES = Array.from({ length: 12 }, (_, i) => rgba(mix('#cbdbe8', '#f4f8fc', i / 11)));
+const SNOW_SPARKLE = rgba('#fdfeff');
+
+function paintSnow(b: PixelBuf, x0: number, y0: number, seed: number): void {
+  for (let y = 0; y < CHUNK_PX; y++) {
+    for (let x = 0; x < CHUNK_PX; x++) {
+      const wx = x0 + x;
+      const wy = y0 + y;
+      const drift = noise(wx, wy, 48, seed) * 0.66 + noise(wx, wy, 14, seed + 1) * 0.34;
+      b.put(x, y, h3(wx, wy, 4, seed) % 103 === 0 ? SNOW_SPARKLE : SNOW_SHADES[Math.round(drift * 11)]);
+    }
+  }
 }
 
 // ------------------------------------------------------------------ pisos por tile

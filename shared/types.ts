@@ -197,6 +197,8 @@ export interface AgentInfo {
   roomId: string;
   /** Nome humano único no escritório. Ex.: "Marina". */
   name: string;
+  /** Nome da lista local, aplicado pelo navegador do terminal DHL. */
+  workerName?: string;
   /** Nome do perfil informado pelo Codex para a sessão do agente. */
   codexProfileName?: string;
   /** Dica de apresentação do nome (usada pela arte para variar o visual). */

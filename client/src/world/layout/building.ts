@@ -4,10 +4,11 @@ import type { CoreLayout } from '../api';
 import { BUILDING_H, COL_W, getCoreLayout } from '../constants';
 import { BLOCKED, FREE, SEAT, WalkGrid } from '../path/grid';
 import { furnitureBlocks, furnitureIsSeat } from './builder';
-import { layoutBreakRoom, layoutCafe, layoutLounge, layoutReception, layoutRestroom } from './core';
+import { CAFE_ID, layoutBreakRoom, layoutCafe, layoutLounge, layoutReception, layoutRestroom } from './core';
 import { layoutCorridor } from './corridor';
 import { buildingRect } from './geometry';
 import type { AreaLayout, SpotDef, TileRect } from './types';
+import { layoutWarehouseAisle, layoutWarehouseDispatch, layoutWarehouseOutbound, layoutWarehouseReceiving, layoutWarehouseStaging } from './warehouse';
 
 export interface BuildingLayout {
   cols: number;
@@ -53,9 +54,17 @@ export function buildWalkGrid(cols: number, areas: readonly AreaLayout[], versio
   return grid;
 }
 
-export function assembleBuilding(cols: number, rooms: readonly AreaLayout[], version = 0): BuildingLayout {
-  const core = coreAreas();
-  const corridor = layoutCorridor(cols);
+export function assembleBuilding(cols: number, rooms: readonly AreaLayout[], version = 0, warehouse = false): BuildingLayout {
+  const original = coreAreas();
+  const core = warehouse
+    ? [
+        layoutWarehouseReceiving(),
+        ...original.slice(1).map((area) => area.id === CAFE_ID ? layoutWarehouseStaging() : area),
+        layoutWarehouseOutbound(cols - 1),
+        layoutWarehouseDispatch(cols - 1),
+      ]
+    : original;
+  const corridor = warehouse ? layoutWarehouseAisle(cols) : layoutCorridor(cols);
   const all = [...core, corridor, ...rooms];
   const grid = buildWalkGrid(cols, all, version);
   const spots: SpotDef[] = [];

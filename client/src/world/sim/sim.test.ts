@@ -97,6 +97,56 @@ function newSim(): Sim {
 }
 
 describe('simulação do escritório', () => {
+  it('PETER patrulha e fala fora do registro de agentes do escritório', () => {
+    const sim = new Sim(art, () => ({ ...DEFAULT_WORLD_OPTIONS }), null, { warehouse: true });
+    const clock = { now: T0 };
+    sim.applySnapshot(snap([room('/a', 0)], [agent('ana', '/a', 'working')]), clock.now);
+    const peter = sim.supervisor!;
+    const start = { x: peter.x, y: peter.y };
+    run(sim, clock, 8, () => !!peter.sayText);
+    expect(peter.sayText).toBe('Kämpa på, för fan!');
+    expect({ x: peter.x, y: peter.y }).not.toEqual(start);
+    run(sim, clock, 35, () => peter.sayText !== 'Kämpa på, för fan!');
+    expect(peter.sayText).toBe('Хули стоим? Посылки сами не поедут!');
+    expect([...sim.people()]).toContain(peter);
+    expect(sim.chars.has(peter.id)).toBe(false);
+    expect(newSim().supervisor).toBeNull();
+  });
+
+  it('terminal: abre novos setores sem mover os anteriores e leva cada agente ao seu posto', () => {
+    const sim = new Sim(art, () => ({ ...DEFAULT_WORLD_OPTIONS, liveliness: 'calm' }), null, { warehouse: true });
+    const clock = { now: T0 };
+    const projects = [room('/a', 0), room('/b', 1), room('/c', 2)];
+    const agents = [agent('ana', '/a', 'working'), agent('bia', '/b', 'working'), agent('caio', '/c', 'working')];
+    sim.applySnapshot(snap(projects.slice(0, 1), agents.slice(0, 1)), clock.now);
+    const first = sim.rooms.get('/a')!.layout;
+    const originalWidth = sim.building.cols;
+    sim.applySnapshot(snap(projects, agents, 2), clock.now);
+    expect(sim.building.cols).toBe(originalWidth + 1);
+    expect(sim.rooms.get('/a')?.layout).toBe(first);
+    run(sim, clock, 60, () => agents.every(({ id }) => {
+      const ch = sim.chars.get(id)!;
+      return !!ch.homeSpot && ch.atSpot === ch.homeSpot;
+    }));
+    run(sim, clock, 0.1);
+    for (const { id, roomId } of agents) {
+      const ch = sim.chars.get(id)!;
+      expect(ch.appearance.safetyVest).toBeDefined();
+      expect(ch.atSpot).toBe(ch.homeSpot);
+      expect(sim.spots.get(ch.atSpot)?.areaId).toBe(roomId);
+      expect(ch.seated).toBe(false);
+      expect(ch.pose).toBe('use');
+    }
+
+    // O setor no extremo permanece no mesmo endereço depois que outro projeto sai.
+    const last = sim.rooms.get('/c')!.layout;
+    sim.applySnapshot(snap(projects.slice(1), agents.slice(1), 3), clock.now);
+    run(sim, clock, 60, () => !sim.rooms.has('/a'));
+    expect(sim.rooms.has('/a')).toBe(false);
+    run(sim, clock, 4);
+    expect(sim.rooms.get('/c')?.layout).toBe(last);
+  });
+
   it('carga inicial: quem trabalha já está sentado digitando, sala acesa', () => {
     const sim = newSim();
     const clock = { now: T0 };

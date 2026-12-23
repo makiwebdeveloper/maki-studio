@@ -2,6 +2,28 @@
 // As lacunas {0}, {1}... (e as nomeadas, como {sala}) precisam aparecer na tradução, em qualquer ordem.
 // Chave ausente = o texto fica em PT. `npm run i18n:check` lista os textos sem tradução e as chaves que sobraram.
 export const EN: Readonly<Record<string, string>> = {
+  "DHL": "DHL",
+  "Västberga": "Västberga",
+  "Nomes da equipe DHL": "DHL crew names",
+  "Um nome por linha, nesta ordem. Os demais agentes mantêm os nomes habituais. A lista fica neste navegador.": "Enter one name per line, in priority order. Other agents keep their usual names. The list is saved in this browser.",
+  "Salvar nomes": "Save names",
+  "Use até {0} caracteres por nome, sem caracteres de controle.": "Use up to {0} characters per name, without control characters.",
+  "Lista de nomes salva.": "Name list saved.",
+  "PETER": "PETER",
+  "Chefe de turno": "Shift supervisor",
+  "Kämpa på, för fan!": "Kämpa på, för fan!",
+  "Хули стоим? Посылки сами не поедут!": "Хули стоим? Посылки сами не поедут!",
+  "Vad fan, fikar ni igen?": "Vad fan, fikar ni igen?",
+  "Kämpa på, блядь, до fika ещё рано!": "Kämpa på, блядь, до fika ещё рано!",
+  "Var är pallen? Jag såg den nyss!": "Var är pallen? Jag såg den nyss!",
+  "Блядь, кто опять припарковал тележку посреди прохода?": "Блядь, кто опять припарковал тележку посреди прохода?",
+  "Jobba på! Paketen sorterar sig inte själva.": "Jobba på! Paketen sorterar sig inte själva.",
+  "Ну что, бригада, ещё одну палету и fika!": "Ну что, бригада, ещё одну палету и fika!",
+  "Neve": "Snow",
+  "Área de apoio": "Staging",
+  "Recebimento": "Receiving",
+  "Expedição": "Outbound",
+  "Despacho": "Dispatch",
   // client/src/main.ts
   "Escritório virtual em pixel art que mostra, em tempo real, o que seus agentes do Claude Code estão fazendo.": "Pixel-art virtual office that shows, in real time, what your Claude Code agents are doing.",
 

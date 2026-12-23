@@ -2773,6 +2773,12 @@
   gap: 6px;
 }
 
+.ui-worker-names {
+  width: 100%;
+  min-height: 5rem;
+  resize: vertical;
+}
+
 .ui-set__text {
   display: flex;
   flex-direction: column;

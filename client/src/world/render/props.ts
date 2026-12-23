@@ -2,6 +2,8 @@
 // visuais do mundo (sombra, brilhos). Mesma direção de arte do módulo de arte: contorno
 // cinza-azulado escuro, 3–4 tons por material, luz vinda de cima/esquerda.
 import { mulberry32 } from '../../../../shared/hash';
+import { tr } from '../../../../shared/i18n';
+import { pixelText, pixelTextWidth } from '../../art/pixelfont';
 import type { ExteriorProp } from '../layout/types';
 import { CAR_DIMS, type CarKind } from './traffic';
 
@@ -119,7 +121,7 @@ function treeSprite(seed: number): PropSprite {
   return { canvas: c, ax: 18, ay: 45 };
 }
 
-function pineSprite(seed: number): PropSprite {
+function pineSprite(seed: number, winter: boolean): PropSprite {
   const rng = mulberry32(seed);
   const [c, ctx] = makeCanvas(28, 48);
   shadowEllipse(ctx, 14, 45, 9, 3, 0.25);
@@ -135,7 +137,9 @@ function pineSprite(seed: number): PropSprite {
       for (let x = 14 - half; x <= 14 + half; x++) {
         const edge = x === 14 - half || x === 14 + half || y === bottom - 1;
         const light = (14 - x) / (half + 1) - (y - top) / (bottom - top) + (rng() - 0.5) * 0.5;
-        p.set(x, y, edge ? '#1d3f33' : tones[light > 0.5 ? 3 : light > -0.1 ? 2 : light > -0.6 ? 1 : 0]);
+        const snowy = winter && y - top < 7 + (x < 14 ? 1 : 0) + (x + l) % 3;
+        const color = light > 0.2 ? '#f5faff' : light > -0.35 ? '#d9e8f4' : '#a9c2d6';
+        p.set(x, y, snowy ? color : edge ? '#1d3f33' : tones[light > 0.5 ? 3 : light > -0.1 ? 2 : light > -0.6 ? 1 : 0]);
       }
     }
   }
@@ -143,14 +147,39 @@ function pineSprite(seed: number): PropSprite {
   return { canvas: c, ax: 14, ay: 45 };
 }
 
-function bushSprite(seed: number): PropSprite {
+function bareTreeSprite(seed: number): PropSprite {
+  const [canvas, ctx] = makeCanvas(36, 48);
+  shadowEllipse(ctx, 18, 45, 10, 2, 0.16);
+  const p = new Painter(ctx, 36, 48);
+  const lean = (seed % 3) - 1;
+  for (let y = 13; y < 46; y++) {
+    const x = 18 + Math.round(lean * (45 - y) / 8);
+    p.set(x, y, '#6d6a64');
+    if (y > 22) p.set(x + 1, y, '#53565b');
+  }
+  for (const [y, dir, len] of [[32, -1, 13], [27, 1, 12], [22, -1, 8], [19, 1, 7]]) {
+    const start = 18 + Math.round(lean * (45 - y) / 8);
+    for (let i = 0; i < len; i++) {
+      const x = start + i * dir;
+      const py = y - Math.floor(i * (i < 6 ? 0.55 : 0.8));
+      p.set(x, py, '#62666b');
+      if (i > 1 && i < len - 2) p.set(x, py - 1, '#eaf2f8');
+      if (i > 4 && i < 8) p.set(x + dir, py - 2, '#73777b');
+    }
+  }
+  p.flush();
+  return { canvas, ax: 18, ay: 45 };
+}
+
+function bushSprite(seed: number, winter: boolean): PropSprite {
   const rng = mulberry32(seed);
   const [c, ctx] = makeCanvas(22, 16);
   shadowEllipse(ctx, 11, 14, 9, 2, 0.22);
   const p = new Painter(ctx, 22, 16);
-  canopy(p, rng, 11, 9, 6, ['#34663f', '#47864c', '#62a45a', '#8cc66f'], '#264a36');
+  const palette = winter ? ['#6c8d85', '#91aeb2', '#bfd5e3', '#f1f7fc'] : ['#34663f', '#47864c', '#62a45a', '#8cc66f'];
+  canopy(p, rng, 11, 9, 6, palette, winter ? '#637e81' : '#264a36');
   // florzinhas
-  if (rng() < 0.6) {
+  if (!winter && rng() < 0.6) {
     const col = ['#f2d14b', '#f28aa5', '#ffffff'][Math.floor(rng() * 3)];
     for (let i = 0; i < 4; i++) p.set(6 + Math.floor(rng() * 10), 5 + Math.floor(rng() * 6), col);
   }
@@ -180,7 +209,7 @@ function flowersSprite(seed: number): PropSprite {
   return { canvas: c, ax: 15, ay: 13 };
 }
 
-function hedgeSprite(seed: number): PropSprite {
+function hedgeSprite(seed: number, winter: boolean): PropSprite {
   const rng = mulberry32(seed);
   const [c, ctx] = makeCanvas(34, 16);
   shadowEllipse(ctx, 17, 14, 15, 2, 0.2);
@@ -191,7 +220,8 @@ function hedgeSprite(seed: number): PropSprite {
       if (x < 1 + r || x > 32 - r) continue;
       const edge = y === 3 || y === 13 || x === 1 + r || x === 32 - r;
       const light = -(y - 3) / 10 + (rng() - 0.5) * 0.6;
-      p.set(x, y, edge ? '#264a36' : light > 0 ? '#6aa956' : light > -0.4 ? '#4b8a45' : '#356b3c');
+      const snowy = winter && y < 8 + Math.floor(rng() * 3);
+      p.set(x, y, snowy ? light > -0.4 ? '#f0f7fc' : '#bed4e5' : edge ? '#264a36' : light > 0 ? '#6aa956' : light > -0.4 ? '#4b8a45' : '#356b3c');
     }
   }
   p.flush();
@@ -322,25 +352,59 @@ function totemSprite(): PropSprite {
   return { canvas: c, ax: 7, ay: 32 };
 }
 
-export function propSprite(prop: ExteriorProp): PropSprite {
-  const key = prop.kind === 'lamp' || prop.kind === 'bench' || prop.kind === 'totem' ? prop.kind : `${prop.kind}:${prop.seed % 7}`;
+function dhlTotemSprite(): PropSprite {
+  const [canvas, ctx] = makeCanvas(58, 95);
+  shadowEllipse(ctx, 29, 90, 27, 4, 0.24);
+  ctx.fillStyle = '#637486';
+  ctx.fillRect(2, 84, 54, 7);
+  ctx.fillStyle = '#c9d6e0';
+  ctx.fillRect(2, 82, 54, 3);
+  ctx.fillStyle = '#735c2b';
+  ctx.fillRect(5, 2, 47, 82);
+  ctx.fillStyle = '#bb921f';
+  ctx.fillRect(45, 3, 6, 80);
+  ctx.fillStyle = '#ffcb19';
+  ctx.fillRect(6, 3, 40, 80);
+  ctx.fillStyle = '#fff1aa';
+  ctx.fillRect(6, 3, 40, 2);
+  ctx.fillRect(6, 5, 2, 77);
+  ctx.fillStyle = '#d7aa29';
+  for (const y of [26, 48, 65]) ctx.fillRect(8, y, 37, 1);
+  ctx.fillStyle = '#c61529';
+  for (const y of [13, 16, 19]) {
+    ctx.fillRect(9, y, 4, 1);
+    ctx.fillRect(38, y, 6, 1);
+  }
+  ctx.save();
+  ctx.scale(2, 2);
+  pixelText(ctx, tr('DHL'), 7, 6, '#c61529');
+  ctx.restore();
+  const location = tr('Västberga');
+  pixelText(ctx, location, 26 - Math.floor(pixelTextWidth(location) / 2), 34, '#353033');
+  pixelText(ctx, '41', 22, 54, '#353033');
+  return { canvas, ax: 29, ay: 90 };
+}
+
+export function propSprite(prop: ExteriorProp, winter = false): PropSprite {
+  const variant = `${prop.kind}:${prop.seed % 7}:${winter ? 'winter' : 'regular'}`;
+  const key = prop.kind === 'lamp' || prop.kind === 'bench' || prop.kind === 'totem' ? prop.kind : variant;
   let s = cache.get(key);
   if (s) return s;
   switch (prop.kind) {
     case 'tree':
-      s = treeSprite(prop.seed % 7);
+      s = winter ? bareTreeSprite(prop.seed % 7) : treeSprite(prop.seed % 7);
       break;
     case 'pine':
-      s = pineSprite(prop.seed % 7);
+      s = pineSprite(prop.seed % 7, winter);
       break;
     case 'bush':
-      s = bushSprite(prop.seed % 7);
+      s = bushSprite(prop.seed % 7, winter);
       break;
     case 'flowers':
       s = flowersSprite(prop.seed % 7);
       break;
     case 'hedge':
-      s = hedgeSprite(prop.seed % 7);
+      s = hedgeSprite(prop.seed % 7, winter);
       break;
     case 'lamp':
       s = lampSprite();
@@ -356,6 +420,9 @@ export function propSprite(prop: ExteriorProp): PropSprite {
       break;
     case 'totem':
       s = totemSprite();
+      break;
+    case 'dhl_totem':
+      s = dhlTotemSprite();
       break;
     default:
       // 'paving' e outros tipos desenhados pelo próprio renderer
@@ -416,6 +483,8 @@ const CAR_HANDLE = '#d9dde6';
 const CAR_PLASTIC = '#2a2f3d';
 type Pal = [string, string, string];
 const WHITE_BODY: Pal = ['#f2f2ee', '#c4c6c8', '#ffffff'];
+const DHL_BODY: Pal = ['#ffcc00', '#bc890e', '#ffe16a'];
+const DHL_RED = '#c61529';
 const BUS_FLEET: Pal[] = [
   ['#3a9a52', '#2c733b', '#79c98a'],
   ['#3f7fd8', '#2c5ea6', '#7fb0f0'],
@@ -694,16 +763,21 @@ const DEFS: Record<CarKind, CarDef> = {
       const { px, pal } = k;
       const stripe = CAR_COLORS[k.color % CAR_COLORS.length];
       paneRows(k, [5, 6, 7, 8, 9, 10].map((y) => [y, 29, VAN_CAB.r(y) - 1]));
-      // faixa de cor no flanco, com o logotipo genérico de caixa
-      px.rect(stripe[2], 4, 11, 38, 1);
-      px.rect(stripe[0], 4, 12, 38, 3);
-      px.rect(stripe[1], 4, 15, 38, 1);
-      px.rect(CAR_OUT, 16, 11, 8, 5);
-      px.rect('#d9b27c', 17, 12, 6, 3);
-      px.rect('#ecd2a2', 17, 12, 6, 1);
-      px.rect('#a98150', 17, 14, 6, 1);
-      px.rect('#f6efe0', 19, 11, 1, 5);
-      px.rect('#f6efe0', 21, 13, 2, 1);
+      if (pal === DHL_BODY) {
+        px.rect(DHL_RED, 5, 12, 4, 1);
+        px.rect(DHL_RED, 22, 12, 4, 1);
+        px.rect(DHL_RED, 4, 16, 37, 1);
+      } else {
+        px.rect(stripe[2], 4, 11, 38, 1);
+        px.rect(stripe[0], 4, 12, 38, 3);
+        px.rect(stripe[1], 4, 15, 38, 1);
+        px.rect(CAR_OUT, 16, 11, 8, 5);
+        px.rect('#d9b27c', 17, 12, 6, 3);
+        px.rect('#ecd2a2', 17, 12, 6, 1);
+        px.rect('#a98150', 17, 14, 6, 1);
+        px.rect('#f6efe0', 19, 11, 1, 5);
+        px.rect('#f6efe0', 21, 13, 2, 1);
+      }
       // porta lateral de correr: trilho e emendas; portas traseiras
       px.rect(pal[1], 6, 6, 22, 1);
       seam(k, 12, 7, 10);
@@ -813,14 +887,14 @@ function paintArch(k: CarCtx, x: number, g: number, size: number, cladding: bool
   }
 }
 
-function paintCar(kind: CarKind, color: number, wheel: number): Pix {
+function paintCar(kind: CarKind, color: number, wheel: number, dhl: boolean): Pix {
   const def = DEFS[kind];
   const { w, h } = CAR_DIMS[kind];
   const g = h - 3;
   const m = new Pix(w, h);
   def.sil(m);
   for (const [x, y, bw, bh] of def.bumpers) m.rect('1', x, y, bw, bh);
-  const pal = def.pal ? def.pal(color) : CAR_COLORS[color % CAR_COLORS.length];
+  const pal = dhl ? DHL_BODY : def.pal ? def.pal(color) : CAR_COLORS[color % CAR_COLORS.length];
   const px = new Pix(w, h);
   // pele: luz de cima/esquerda, saia escura embaixo; contorno em volta da silhueta
   for (let y = 0; y < h; y++) {
@@ -852,8 +926,9 @@ function paintCar(kind: CarKind, color: number, wheel: number): Pix {
 }
 
 /** Veículo visto de lado, virado para a direita; `flip` desenha para a esquerda. Âncora: centro, no chão. */
-export function carSprite(kind: CarKind, color: number, flip: boolean, wheel = 0): PropSprite {
-  const key = `car:${kind}:${color % CAR_COLORS.length}:${flip ? 1 : 0}:${wheel % WHEEL_FRAMES}`;
+export function carSprite(kind: CarKind, color: number, flip: boolean, wheel = 0, livery?: 'dhl'): PropSprite {
+  const dhl = kind === 'van' && livery === 'dhl';
+  const key = `car:${kind}:${dhl ? 'dhl' : color % CAR_COLORS.length}:${flip ? 1 : 0}:${wheel % WHEEL_FRAMES}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const { w, h } = CAR_DIMS[kind];
@@ -864,7 +939,7 @@ export function carSprite(kind: CarKind, color: number, flip: boolean, wheel = 0
     ctx.scale(-1, 1);
   }
   shadowEllipse(ctx, w / 2, ground, w / 2 - 2, 2, 0.32);
-  const px = paintCar(kind, color, wheel % WHEEL_FRAMES);
+  const px = paintCar(kind, color, wheel % WHEEL_FRAMES, dhl);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; ) {
       const col = px.get(x, y);
@@ -876,6 +951,11 @@ export function carSprite(kind: CarKind, color: number, flip: boolean, wheel = 0
       }
       x += n;
     }
+  }
+  if (dhl) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const logo = tr('DHL');
+    pixelText(ctx, logo, (flip ? w - 16 : 16) - Math.ceil(pixelTextWidth(logo) / 2), 10, DHL_RED);
   }
   const s = { canvas: c, ax: Math.round(w / 2), ay: ground };
   cache.set(key, s);

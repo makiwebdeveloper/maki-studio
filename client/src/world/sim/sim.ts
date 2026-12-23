@@ -4,13 +4,14 @@ import { partsKey } from '../../../../shared/appearance';
 import type { AgentInfo, AgentStatus, OfficeSnapshot, Provider, RoomInfo } from '../../../../shared/types';
 import type { ArtModule, Dir, RoomTheme } from '../../art/api';
 import type { WorldOptions } from '../api';
-import { COL_W, COMPACT_DELAY_MS, DISMANTLE_DELAY_MS, FOOT_DX, FOOT_DY, MISSING_DEBOUNCE_MS, RUN_SPEED, TILE, WALK_SPEED } from '../constants';
+import { COL_W, COMPACT_DELAY_MS, CORRIDOR_Y, DISMANTLE_DELAY_MS, FOOT_DX, FOOT_DY, MISSING_DEBOUNCE_MS, RUN_SPEED, TILE, WALK_SPEED } from '../constants';
 import { assembleBuilding, type BuildingLayout } from '../layout/building';
 import { RECEPTION_ID } from '../layout/core';
 import { ENTRANCE_ROW } from '../layout/corridor';
 import { streetGeometry } from '../layout/exterior';
 import { columnsFor, inRect } from '../layout/geometry';
 import { layoutProjectRoom } from '../layout/room';
+import { layoutWarehouseBay } from '../layout/warehouse';
 import type { SpotDef, SpotKind } from '../layout/types';
 import { PathFinder } from '../path/astar';
 import { BLOCKED, FREE, SEAT } from '../path/grid';
@@ -39,6 +40,7 @@ import { RoomState } from './room-state';
 import { countShells, latestShellDone, shellLabel, shellStage, shellWaitSince, spinDir, spinPhase, yawnPhase } from './shell';
 import { SpotRegistry } from './spots';
 import type { Step } from './steps';
+import { createSupervisor, supervisorLines } from './supervisor';
 import { EXIT_RADIUS, NO_INTENT, stepFree, tileAt, VISITOR_LANYARD, type VisitorIntent } from './visitor';
 import { tr } from '../../../../shared/i18n';
 
@@ -61,6 +63,8 @@ export interface SimMode {
    * de quem está à toa há muito tempo, cronômetro do balão); mais o visitante e as luzes da visita.
    */
   visit?: boolean;
+  /** Terminal de carga no escritório local. */
+  warehouse?: boolean;
   /** Trânsito e carros de quem chega. Padrão: desligado (testes e Visita; só o escritório liga). */
   cars?: boolean;
   /** Rua pronta (testes: `new Street(rngFixo, false)`). Padrão: uma nova. */
@@ -154,6 +158,11 @@ export class Sim {
   private nextHousekeeping = 0;
   /** Visita a um prédio do mundo (SimMode.visit). */
   readonly visit: boolean;
+  readonly warehouse: boolean;
+  readonly supervisor: Character | null;
+  private readonly supervisorLines: readonly string[];
+  private patrolStop = 0;
+  private patrolGrid = -1;
   /** Visita: o meu personagem (fora de `chars`: nem snapshot, nem vida social, nem lugar reservado). */
   visitor: Character | null = null;
   /** Visita: para onde o teclado manda o visitante. */
@@ -169,10 +178,13 @@ export class Sim {
     mode: SimMode = {},
   ) {
     this.visit = !!mode.visit;
+    this.warehouse = !!mode.warehouse && !this.visit;
+    this.supervisor = this.warehouse ? createSupervisor(art) : null;
+    this.supervisorLines = this.supervisor ? supervisorLines() : [];
     this.carsOn = !!mode.cars;
-    this.street = mode.street ?? new Street(Math.random, this.carsOn);
+    this.street = mode.street ?? new Street(Math.random, this.carsOn, this.warehouse);
     this.social = new Social(this, storage);
-    this.building = assembleBuilding(columnsFor([]), [], 0);
+    this.building = assembleBuilding(columnsFor([]) + Number(this.warehouse), [], 0, this.warehouse);
     this.finder = new PathFinder(this.building.grid);
     this.spots.setSpots(this.building.spots);
     for (const s of this.spots.ofKind('elevator')) this.elevators.push(new Elevator(this.elevators.length, s.id));
@@ -313,8 +325,9 @@ export class Sim {
     }
     // a primeira vaga livre do prédio (o slot do servidor só dá a ordem de chegada)
     const slot = this.freeSlot();
-    const layout = layoutProjectRoom({ id: r.id, slot, seed: r.seed }, theme);
-    const rs = new RoomState(r, theme, layout, first ? 'ready' : 'building', now, first, slot);
+    const input = { id: r.id, slot, seed: r.seed };
+    const layout = this.warehouse ? layoutWarehouseBay(input) : layoutProjectRoom(input, theme);
+    const rs = new RoomState(r, theme, layout, first ? 'ready' : 'building', now, first || this.warehouse, slot);
     this.rooms.set(r.id, rs);
     return rs;
   }
@@ -335,7 +348,7 @@ export class Sim {
     ch.info = a;
     if (lookSig(a) !== prevLook) {
       try {
-        ch.appearance = this.art.appearanceFromSeed(a.seed, { look: a.look, sub: a.kind === 'sub', parts: a.parts });
+        ch.appearance = this.agentAppearance(a);
       } catch {
         // Arte com problema: fica a aparência que já estava.
       }
@@ -470,10 +483,16 @@ export class Sim {
 
   // =================================================================== nascimento e posicionamento
 
+  private agentAppearance(a: AgentInfo) {
+    const appearance = this.art.appearanceFromSeed(a.seed, { look: a.look, sub: a.kind === 'sub', parts: a.parts });
+    if (!this.warehouse) return appearance;
+    return { ...appearance, safetyVest: a.seed % 3 === 0 ? 'lime' as const : 'orange' as const };
+  }
+
   private spawn(a: AgentInfo, first: boolean, now: number): Character | null {
     let appearance;
     try {
-      appearance = this.art.appearanceFromSeed(a.seed, { look: a.look, sub: a.kind === 'sub', parts: a.parts });
+      appearance = this.agentAppearance(a);
     } catch {
       return null;
     }
@@ -593,7 +612,7 @@ export class Sim {
   /** Recalcula o prédio (largura, grade, spots) a partir das salas presentes. */
   relayout(force = false): void {
     const present = [...this.rooms.values()].filter((r) => r.present);
-    let cols = columnsFor(present.map((r) => r.slot));
+    let cols = columnsFor(present.map((r) => r.slot)) + Number(this.warehouse);
     const cur = this.building.cols;
     if (cols < cur && !force) {
       // só encolhe quando ninguém está na faixa que vai sumir
@@ -607,6 +626,7 @@ export class Sim {
       cols,
       present.map((r) => r.layout),
       this.layoutVersion + 1,
+      this.warehouse,
     );
     this.building = building;
     this.layoutVersion++;
@@ -659,6 +679,7 @@ export class Sim {
       this.runCharacter(ch, dt, now);
     }
     if (this.visitor) this.runVisitor(this.visitor, dt, now);
+    if (this.supervisor) this.runSupervisor(this.supervisor, dt, now);
     for (const [id, ch] of this.chars) {
       if (ch.gone) {
         this.spots.releaseAll(id);
@@ -732,6 +753,7 @@ export class Sim {
    * vez, só sala pronta e com a sessão aberta; o prédio encolhe quando o endereço antigo é desmontado.
    */
   private compact(now: number): void {
+    if (this.warehouse) return;
     const free = this.freeSlot();
     let far: RoomState | null = null;
     for (const r of this.rooms.values()) {
@@ -1363,7 +1385,7 @@ export class Sim {
     if (!ch.homeSpot) return this.planOverflow(ch, room);
     ch.standTile = null;
     // sala apagada: o primeiro a chegar acende a luz
-    if (!room.lightOn && room.phase !== 'dismantling' && !this.switchClaimValid(room)) {
+    if (!this.warehouse && !room.lightOn && room.phase !== 'dismantling' && !this.switchClaimValid(room)) {
       room.switchClaim = ch.id;
       const sw = room.layout.spots.find((p) => p.kind === 'switch');
       if (sw) {
@@ -1842,7 +1864,10 @@ export class Sim {
       return;
     }
     if (!spot.seated) {
-      ch.setPose('stand');
+      if (this.warehouse && atHome && spot.kind === 'desk') {
+        ch.dir = spot.dir;
+        ch.setPose(ch.mode === 'work' ? 'use' : ch.mode === 'wait' ? 'raise_hand' : 'stand');
+      } else ch.setPose('stand');
       return;
     }
     ch.dir = spot.dir;
@@ -1904,12 +1929,55 @@ export class Sim {
   /** Os personagens desenhados: os agentes e, na visita, o visitante (por último). */
   *people(): IterableIterator<Character> {
     yield* this.chars.values();
+    if (this.supervisor) yield this.supervisor;
     if (this.visitor && !this.visitor.gone) yield this.visitor;
   }
 
   /** Um personagem desenhado pelo id (agente ou o visitante). */
   person(id: string): Character | undefined {
-    return this.chars.get(id) ?? (this.visitor?.id === id ? this.visitor : undefined);
+    return this.chars.get(id) ?? (this.supervisor?.id === id ? this.supervisor : this.visitor?.id === id ? this.visitor : undefined);
+  }
+
+  private runSupervisor(peter: Character, dt: number, now: number): void {
+    peter.animT += dt * 1000;
+    const grid = this.building.grid;
+    if (this.patrolGrid !== grid.version) {
+      this.patrolGrid = grid.version;
+      peter.step = null;
+      const tile = grid.nearestWalkable(peter.tx, peter.ty);
+      if (tile) peter.placeAtTile(tile.x, tile.y);
+    }
+    if (peter.step?.t === 'go') {
+      if (!this.stepGo(peter, peter.step, dt)) return;
+      peter.step = null;
+      peter.sayText = this.supervisorLines[(this.patrolStop - 1) % this.supervisorLines.length];
+      peter.sayAt = now;
+      peter.sayUntil = now + 4700;
+      peter.thinkAt = peter.sayUntil + 900 + peter.rng() * 1800;
+      peter.setPose('talk');
+      return;
+    }
+    if (now < peter.thinkAt) {
+      if (now >= peter.sayUntil) peter.setPose('stand');
+      return;
+    }
+    const stops = [
+      { tx: 7, ty: CORRIDOR_Y - 2, dir: 'up' as const },
+      ...[...this.rooms.values()].filter((room) => room.phase === 'ready' && !room.ghost).map(({ layout }) => ({
+        tx: layout.rect.x + 8,
+        ty: layout.rect.y + (layout.side === 'north' ? 10 : 1),
+        dir: layout.side === 'north' ? 'up' as const : 'down' as const,
+      })),
+      { tx: (this.building.cols - 1) * COL_W + 8, ty: CORRIDOR_Y - 2, dir: 'up' as const },
+    ];
+    const { tx, ty, dir } = stops[this.patrolStop++ % stops.length];
+    const path: number[] = [];
+    if (this.findPath(peter.tx, peter.ty, tx, ty, path)) {
+      peter.step = { t: 'go', tx, ty, dir, path, i: 0 };
+    } else {
+      peter.setPose('stand');
+      peter.thinkAt = now + 800;
+    }
   }
 
   /** Visita: o visitante surge no elevador da recepção e sai para o hall (null = tira o visitante). */

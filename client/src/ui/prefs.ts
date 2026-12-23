@@ -4,11 +4,14 @@ import { DEFAULT_SOUND_SETTINGS, sanitizeSoundSettings, type SoundSettings } fro
 import type { Dismissal } from './dismiss';
 import type { CoreLayout, DaylightMode, WorldOptions } from '../world/api';
 import { DEFAULT_WORLD_OPTIONS } from '../world/api';
+import { parseWorkerNames } from '../worker-names';
 
 export const PREFS_KEY = 'habblaud:prefs';
+const DHL_WORKER_NAMES = ['Костян', 'Гоша', 'Али', 'Расул', 'Усама', 'Азиз', 'Вугар', 'Тимур', 'Умит', 'Мухтар', 'Шавкет', 'Мурат', 'Ахмед'];
 
 export interface UiPrefs {
   showNames: boolean;
+  workerNames: string[];
   bubbles: WorldOptions['bubbles'];
   liveliness: WorldOptions['liveliness'];
   /** Ciclo dia/noite: automático (hora local), sempre dia ou sempre noite. */
@@ -43,6 +46,7 @@ export interface UiPrefs {
 
 export const DEFAULT_PREFS: UiPrefs = {
   showNames: DEFAULT_WORLD_OPTIONS.showNames,
+  workerNames: DHL_WORKER_NAMES,
   bubbles: DEFAULT_WORLD_OPTIONS.bubbles,
   liveliness: DEFAULT_WORLD_OPTIONS.liveliness,
   daylight: 'auto',
@@ -75,6 +79,7 @@ export function sanitizePrefs(raw: unknown): UiPrefs {
   const d = DEFAULT_PREFS;
   return {
     showNames: bool(o.showNames, d.showNames),
+    workerNames: Array.isArray(o.workerNames) ? parseWorkerNames(o.workerNames) ?? d.workerNames : d.workerNames,
     bubbles: oneOf(o.bubbles, ['all', 'important', 'none'] as const, d.bubbles),
     liveliness: oneOf(o.liveliness, ['calm', 'normal', 'lively'] as const, d.liveliness),
     // preferências antigas: o interruptor "dia e noite" desligado vira "sempre dia"

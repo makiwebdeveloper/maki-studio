@@ -2,6 +2,7 @@
 // o que o módulo desenha — personagens, poses, itens, móveis, pisos, paredes, telas, quadro,
 // janela, relógio, ícones, temas e avatares — além de uma cena de exemplo para checar a coesão.
 import '@fontsource/pixelify-sans/400.css';
+import { tr } from '../../../shared/i18n';
 import * as art from './index';
 import { pixelText, pixelTextWidth } from './pixelfont';
 import {
@@ -43,9 +44,10 @@ const SCREEN_PT: Record<ScreenMode, string> = {
   off: 'desligado', standby: 'em espera', idle: 'descanso', code: 'código', terminal: 'terminal', browser: 'navegador', search: 'busca', chat: 'chat', docs: 'documento', tasks: 'tarefas', alert: 'alerta',
   progress: 'progresso', show: 'programa', game: 'videogame',
 };
-const FLOORS: readonly FloorKind[] = ['carpet', 'wood', 'tile_check', 'tile_white', 'concrete', 'marble', 'grass', 'sidewalk', 'street'];
+const FLOORS: readonly FloorKind[] = ['carpet', 'wood', 'tile_check', 'tile_white', 'concrete', 'marble', 'grass', 'snow', 'sidewalk', 'street'];
 const FLOOR_PT: Record<FloorKind, string> = {
   carpet: 'carpete', wood: 'madeira', tile_check: 'xadrez', tile_white: 'azulejo', concrete: 'cimento polido', marble: 'mármore', grass: 'grama', sidewalk: 'calçada', street: 'asfalto',
+  snow: tr('Neve'),
 };
 const ICONS: readonly IconName[] = [
   'alert', 'question', 'zzz', 'check', 'heart', 'coffee', 'music', 'idea', 'sweat', 'star', 'lightning', 'chat', 'box', 'wave',

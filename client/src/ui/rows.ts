@@ -3,6 +3,7 @@
 // pergunta: é por ela que se vê, da barra lateral, quem está esperando uma resposta (responder é na gaveta ou no
 // terminal, ui/reply.ts).
 import type { AccountInfo, AgentInfo } from '../../../shared/types';
+import { displayedAgentName } from '../worker-names';
 import { createAvatar, updateAvatar, type AvatarSize } from './avatar';
 import { h, setAttr, setHidden, setStyleVar, setText, setTitle, setVariant } from './dom';
 import { formatDuration } from './format';
@@ -76,10 +77,10 @@ export function updateAgentRow(
   row.dataset.id = agent.id;
   updateAvatar(r.avatar, agent, r.size);
   setStyleVar(row, '--acc', account?.color ?? '#8b98b3');
-  const name = agent.codexProfileName ?? agent.name;
+  const name = displayedAgentName(agent);
   setText(r.name, name);
   setTitle(r.name, agentNameTip(agent));
-  r.name.classList.toggle('ui-agent__name--profile', !!agent.codexProfileName);
+  r.name.classList.toggle('ui-agent__name--profile', !!agent.codexProfileName && !agent.workerName);
   updateAccountChip(r.chip, account, agent.account, agent.provider);
   updateRoleBadge(r.role, agent);
   const title = agent.title?.trim() ?? '';

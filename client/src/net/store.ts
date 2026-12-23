@@ -10,6 +10,7 @@ import { DEMO_COMMANDS, DEMO_FILES } from '../../../shared/demo/composer';
 import { rankFiles } from '../../../shared/messages';
 import { DemoSimulator } from '../../../shared/demo/simulator';
 import { tr } from '../../../shared/i18n';
+import { assignWorkerNames } from '../worker-names';
 
 export type ConnectionState = 'connecting' | 'open' | 'closed' | 'mock';
 
@@ -114,6 +115,9 @@ export class OfficeStore {
   /** Timelapse ligado: `snapshot` é o reconstruído; o último ao vivo fica em `live` (com a hora em que chegou). */
   private replay = false;
   private live: { snap: OfficeSnapshot; at: number } | null = null;
+  private sourceSnapshot: OfficeSnapshot | null = null;
+  private workerNames: readonly string[] = [];
+  private workerAssignments = new Map<string, string>();
 
   constructor(opts: StoreOptions = {}) {
     this.mock = !!opts.mock;
@@ -166,6 +170,13 @@ export class OfficeStore {
     return this.roomIndex.get(id);
   }
 
+  setWorkerNames(names: readonly string[]): void {
+    if (names.length === this.workerNames.length && names.every((name, i) => name === this.workerNames[i])) return;
+    this.workerNames = names;
+    this.workerAssignments.clear();
+    if (!this.replay && this.sourceSnapshot) this.setSnapshot(this.sourceSnapshot);
+  }
+
   agentsInRoom(roomId: string): AgentInfo[] {
     return (this.snapshot?.agents ?? []).filter((a) => a.roomId === roomId);
   }
@@ -213,7 +224,7 @@ export class OfficeStore {
   pushReplay(snap: OfficeSnapshot): void {
     if (!this.replay) {
       this.replay = true;
-      this.live = this.snapshot ? { snap: this.snapshot, at: Date.now() } : null;
+      this.live = this.sourceSnapshot ? { snap: this.sourceSnapshot, at: Date.now() } : null;
     }
     this.setSnapshot(snap);
   }
@@ -229,6 +240,7 @@ export class OfficeStore {
       this.setSnapshot({ ...live.snap, serverTime: live.snap.serverTime + (Date.now() - live.at) });
     } else {
       this.snapshot = null;
+      this.sourceSnapshot = null;
       this.agentIndex = new Map();
       this.roomIndex = new Map();
     }
@@ -434,6 +446,8 @@ export class OfficeStore {
   }
 
   private setSnapshot(snap: OfficeSnapshot): void {
+    this.sourceSnapshot = snap;
+    if (!this.replay) snap = assignWorkerNames(snap, this.workerNames, this.workerAssignments);
     this.snapshot = snap;
     this.agentIndex = new Map(snap.agents.map((a) => [a.id, a]));
     this.roomIndex = new Map(snap.rooms.map((r) => [r.id, r]));

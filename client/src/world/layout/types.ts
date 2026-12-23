@@ -134,6 +134,11 @@ export interface AreaLayout {
   rect: TileRect;
   floors: FloorPatch[];
   rugs: RugPatch[];
+  /** Faixas pintadas no piso, em px de mundo. */
+  markings?: { x: number; y: number; w: number; h: number; color: string }[];
+  /** Texto das placas de áreas comuns. */
+  signLabel?: string;
+  zoneLabel?: string;
   walls: WallSegment[];
   wallItems: WallItemPlacement[];
   furniture: FurniturePlacement[];
@@ -156,7 +161,7 @@ export interface AreaLayout {
 
 /** Elemento decorativo externo (árvore, arbusto, poste...) desenhado pelo próprio mundo. */
 export interface ExteriorProp {
-  kind: 'tree' | 'pine' | 'bush' | 'flowers' | 'lamp' | 'bench' | 'rock' | 'hedge' | 'parasol' | 'totem' | 'paving';
+  kind: 'tree' | 'pine' | 'bush' | 'flowers' | 'lamp' | 'bench' | 'rock' | 'hedge' | 'parasol' | 'totem' | 'dhl_totem' | 'paving';
   /** px de mundo: ponto central inferior (base). */
   x: number;
   y: number;

@@ -8,6 +8,7 @@ import type { Camera } from '../camera';
 import { BUILDING_H, COL_W, coreCols, CORRIDOR_Y, FOOT_DY } from '../constants';
 import { ENTRANCE_ROW } from '../layout/corridor';
 import { layoutExterior, slotShell, type ExteriorLayout, type SlotShell } from '../layout/exterior';
+import { layoutWarehouseShell } from '../layout/warehouse';
 import { slotAt } from '../layout/geometry';
 import type { ExteriorProp } from '../layout/types';
 import { screenModeFor } from '../sim/behavior';
@@ -27,6 +28,7 @@ import { carLamps, carSprite, entranceDoorSprite, propSprite, shadowSprite, WHEE
 import { countBadge, fallbackIcon } from './shell-sprites';
 import { decorateElevator, drawSeasonalLights, drawSeasonalWindow, seasonalCostume, seasonalFurniture } from './seasonal';
 import { buildAreaVis, furnitureSprites, opaqueBounds, paintShell, toWallVis, WALL_MARGIN, wallItemOrigin, wallSprites, type AreaVis, type FurnVis, type WallVis } from './scene';
+import { drawSnowbanks } from './winter';
 
 const enum K {
   FurnBase,
@@ -95,7 +97,8 @@ const POPCORN_DY: Readonly<Record<string, number>> = { down: 11, up: 8, left: 9,
 const WEB_MAX_OUT = 9;
 /** Tom das bordas da área externa (vinheta) e do gramado além dela. */
 const VIGNETTE_ALPHA = 0.2;
-const VIGNETTE_EDGE = `rgba(18,40,26,${VIGNETTE_ALPHA})`;
+const GRASS_EDGE = [18, 40, 26] as const;
+const SNOW_EDGE = [65, 87, 114] as const;
 
 export class Renderer {
   ctx: CanvasRenderingContext2D;
@@ -164,7 +167,7 @@ export class Renderer {
     private readonly camera: Camera,
   ) {
     this.ctx = canvas.getContext('2d', { alpha: false })!;
-    this.exterior = layoutExterior(sim.building.cols);
+    this.exterior = layoutExterior(sim.building.cols, sim.warehouse);
     this.lighting = new Lighting(art, sim);
   }
 
@@ -222,7 +225,8 @@ export class Renderer {
   private buildBase(): void {
     const cols = this.sim.building.cols;
     this.baseCols = cols;
-    this.exterior = layoutExterior(cols);
+    this.exterior = layoutExterior(cols, this.sim.warehouse);
+    const edge = this.sim.warehouse ? SNOW_EDGE : GRASS_EDGE;
     const b = this.exterior.bounds;
     this.baseX = b.x * TILE;
     this.baseY = b.y * TILE;
@@ -233,18 +237,34 @@ export class Renderer {
     ctx.imageSmoothingEnabled = false;
     ctx.translate(-this.baseX, -this.baseY);
     paintShell(this.art, ctx, this.exterior.floors, []);
+    if (this.sim.warehouse) drawSnowbanks(ctx, this.exterior);
     // faixas da rua
     const ly = this.exterior.streetY + Math.round(this.exterior.streetH / 2) - 1;
     ctx.fillStyle = 'rgba(255,236,170,0.75)';
     for (let x = this.baseX + 4; x < this.baseX + c.width; x += 24) ctx.fillRect(x, ly, 12, 2);
     this.shells = [];
     this.shellWindows = [];
-    for (let col = coreCols(); col < cols; col++) {
-      for (const side of ['north', 'south'] as const) {
-        const sh = slotShell(slotAt(col, side), col === cols - 1);
-        this.shells.push(sh);
-        paintShell(this.art, ctx, sh.floors, sh.walls);
-        for (const w of sh.windows) this.shellWindows.push(toWallVis(w, `shell:${sh.slot}`));
+    if (this.sim.warehouse) {
+      const shell = layoutWarehouseShell(cols);
+      paintShell(this.art, ctx, shell.floors, []);
+      ctx.fillStyle = 'rgba(58,62,70,0.19)';
+      ctx.fillRect(0, 0, shell.rect.w * TILE, shell.rect.h * TILE);
+      paintShell(this.art, ctx, [], shell.walls);
+      for (const item of shell.wallItems) {
+        const w = toWallVis(item, shell.id);
+        const sprite = wallSprites(this.art, w.kind, w.variant, 0, w.seed)?.base;
+        if (!sprite) continue;
+        const o = wallItemOrigin(w, sprite);
+        ctx.drawImage(sprite.canvas, o.x, o.y);
+      }
+    } else {
+      for (let col = coreCols(); col < cols; col++) {
+        for (const side of ['north', 'south'] as const) {
+          const sh = slotShell(slotAt(col, side), col === cols - 1);
+          this.shells.push(sh);
+          paintShell(this.art, ctx, sh.floors, sh.walls);
+          for (const w of sh.windows) this.shellWindows.push(toWallVis(w, `shell:${sh.slot}`));
+        }
       }
     }
     this.desaturate(ctx);
@@ -283,15 +303,15 @@ export class Renderer {
       tctx.fillStyle = avg;
       tctx.fillRect(0, 0, 2 * s, 2 * s);
       tctx.globalAlpha = 1;
-      tctx.fillStyle = VIGNETTE_EDGE;
+      tctx.fillStyle = `rgba(${edge.join(',')},${VIGNETTE_ALPHA})`;
       tctx.fillRect(0, 0, 2 * s, 2 * s);
       this.grass = this.ctx.createPattern(tile, 'repeat');
       // cor de fundo (antes do padrão carregar): a média já com o tom da vinheta
       const k = VIGNETTE_ALPHA;
-      this.clearColor = `rgb(${Math.round((r / n) * (1 - k) + 18 * k)},${Math.round((g / n) * (1 - k) + 40 * k)},${Math.round((bl / n) * (1 - k) + 26 * k)})`;
+      this.clearColor = `rgb(${[r, g, bl].map((total, i) => Math.round((total / n) * (1 - k) + edge[i] * k)).join(',')})`;
     } catch {
       this.grass = null;
-      this.clearColor = '#6f9a5a';
+      this.clearColor = this.sim.warehouse ? '#dce8f1' : '#6f9a5a';
     }
     this.finishBase(ctx, cols);
     this.base = c;
@@ -304,7 +324,7 @@ export class Renderer {
     const split = (BUILDING_H + 1) * TILE;
     const layered = (this.layered = layerProps(this.exterior.props, (p) => {
       if (p.kind === 'paving') return { x: p.x, y: p.y, w: 2 * TILE, h: 2 * TILE };
-      const sp = propSprite(p);
+      const sp = propSprite(p, this.sim.warehouse);
       return { x: p.x - sp.ax, y: p.y - sp.ay, w: sp.canvas.width, h: sp.canvas.height };
     }));
     const mk = (front: boolean): HTMLCanvasElement => {
@@ -318,7 +338,7 @@ export class Renderer {
       const list = this.exterior.props.filter((p) => layered.has(p) && p.y >= split === front);
       list.sort((a, z) => a.y - z.y);
       for (const p of list) {
-        const sp = propSprite(p);
+        const sp = propSprite(p, this.sim.warehouse);
         ctx.drawImage(sp.canvas, Math.round(p.x - sp.ax), Math.round(p.y - sp.ay));
       }
       return c;
@@ -357,6 +377,7 @@ export class Renderer {
     const y0 = b.y * TILE;
     const w = b.w * TILE;
     const h = b.h * TILE;
+    const edge = this.sim.warehouse ? SNOW_EDGE : GRASS_EDGE;
     ctx.save();
     // vinheta: escurece com a distância ao prédio e chega ao tom da grama "de fora" exatamente na
     // borda da área desenhada (máscara de 1 px por tile, ampliada com suavização)
@@ -378,9 +399,9 @@ export class Renderer {
           const fx = wx < 0 ? smooth(6, -b.x, -wx) : wx > bwT ? smooth(6, b.x + b.w - bwT, wx - bwT) : 0;
           const fy = wy < 0 ? smooth(5, -b.y, -wy) : wy > BUILDING_H ? smooth(12, b.y + b.h - BUILDING_H, wy - BUILDING_H) : 0;
           const i = (ty * b.w + tx) * 4;
-          img.data[i] = 18;
-          img.data[i + 1] = 40;
-          img.data[i + 2] = 26;
+          img.data[i] = edge[0];
+          img.data[i + 1] = edge[1];
+          img.data[i + 2] = edge[2];
           img.data[i + 3] = Math.round(Math.max(fx, fy) * VIGNETTE_ALPHA * 255);
         }
       }
@@ -511,7 +532,7 @@ export class Renderer {
         if (!visible(f.ax - 3 * TILE, f.ay - 4 * TILE, 6 * TILE, 4 * TILE + 4)) continue;
         const state = this.furnState(f, now);
         if (!inLayer) push(K.FurnBase, f.ay, f, vis, s);
-        else if (f.kind === 'desk' || f.kind === 'arcade' || (f.kind === 'coffee_machine' && state === 1)) push(K.FurnAnim, f.ay, f, vis, 1);
+        else if (f.kind === 'desk' || f.kind === 'warehouse_sorter' || f.kind === 'arcade' || (f.kind === 'coffee_machine' && state === 1)) push(K.FurnAnim, f.ay, f, vis, 1);
         const fs = furnitureSprites(this.art, f, state);
         if (fs?.front) push(K.FurnFront, f.ay + 0.5, f, vis, s);
       }
@@ -817,7 +838,7 @@ export class Renderer {
   /** Placa com o nome (o texto nítido é escrito pelo overlay em espaço de tela). */
   private drawSign(vis: AreaVis, w: WallVis, slide: number): void {
     const { ctx } = this;
-    if (!vis.room && this.assets?.signage && vis.id === 'core:recepcao') {
+    if (!vis.room && !vis.layout.signLabel && this.assets?.signage && vis.id === 'core:recepcao') {
       const a = this.assets.signage;
       const maxW = 5 * TILE;
       const maxH = 24;
@@ -841,7 +862,7 @@ export class Renderer {
   /** Retângulo (px de mundo) da área de texto da placa de uma área, se houver. */
   signRect(vis: AreaVis): { x: number; y: number; w: number; h: number } | null {
     if (!vis.sign) return null;
-    if (!vis.room && this.assets?.signage && vis.id === 'core:recepcao') return null;
+    if (!vis.room && !vis.layout.signLabel && this.assets?.signage && vis.id === 'core:recepcao') return null;
     const s = wallSprites(this.art, 'sign', vis.sign.variant, 0, vis.sign.seed);
     if (!s) return null;
     const o = wallItemOrigin(vis.sign, s.base);
@@ -1013,7 +1034,7 @@ export class Renderer {
     }
     if (!overlayOnly) ctx.drawImage(hard ? this.opaqueOnly(s.canvas) : s.canvas, dx, dy);
     if (!front) {
-      if (f.kind === 'desk' && s.rects?.screen) {
+      if ((f.kind === 'desk' || f.kind === 'warehouse_sorter') && s.rects?.screen) {
         const r = s.rects.screen;
         const mode = this.deskScreen(f, area);
         this.safe(() => this.art.drawScreen(ctx, { x: dx + r.x, y: dy + r.y, w: r.w, h: r.h }, mode, now, f.seed));
@@ -1348,7 +1369,7 @@ export class Renderer {
       this.ctx.globalAlpha = 1;
       return;
     }
-    const s = propSprite(prop);
+    const s = propSprite(prop, this.sim.warehouse);
     if (alpha < 1) this.ctx.globalAlpha = alpha;
     this.ctx.drawImage(s.canvas, Math.round(prop.x - s.ax), Math.round(prop.y - s.ay));
     this.ctx.globalAlpha = 1;
@@ -1374,7 +1395,7 @@ export class Renderer {
 
   private drawCar(car: StreetCar): void {
     // rodas giram com a distância; a carroceria balança 1 px de leve enquanto anda
-    const s = carSprite(car.kind, car.color, car.dir < 0, Math.floor(car.odo / 3) % WHEEL_FRAMES);
+    const s = carSprite(car.kind, car.color, car.dir < 0, Math.floor(car.odo / 3) % WHEEL_FRAMES, car.livery);
     const bob = car.speed > 5 && Math.floor(car.odo / 11) % 4 === 0 ? 1 : 0;
     const ox = Math.round(car.x - s.ax);
     const oy = Math.round(car.y + car.dy - s.ay) - bob;

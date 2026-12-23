@@ -225,6 +225,17 @@ describe('Street', () => {
     expect(rush.spawned).toBeGreaterThan(night.spawned * 3);
     expect(night.kinds.has('bus')).toBe(false);
   });
+
+  it('terminal: furgões DHL circulam no trânsito ambiente junto aos veículos comuns', () => {
+    const st = new Street(mulberry32(11), true, true);
+    st.hour = 8;
+    const clock = { now: 0 };
+    run(st, clock, 18_000);
+    const dhl = st.cars.filter((car) => car.livery === 'dhl');
+    expect(dhl.length).toBeGreaterThan(0);
+    expect(dhl.every((car) => car.kind === 'van' && car.arrival === null && car.odo > 0)).toBe(true);
+    expect(st.cars.some((car) => !car.livery)).toBe(true);
+  });
 });
 
 describe('entrancePath', () => {

@@ -16,7 +16,8 @@ export const STATUS_LABEL: Record<AgentStatus, string> = {
 /** Ordem de urgência (menor = mais urgente), usada para destacar quem precisa de atenção. */
 const STATUS_URGENCY: Record<AgentStatus, number> = { waiting: 0, shell: 1, working: 2, idle: 3, done: 4, offline: 5 };
 
-export function agentNameTip({ name, codexProfileName }: Pick<AgentInfo, 'name' | 'codexProfileName'>): string {
+export function agentNameTip({ name, codexProfileName, workerName }: Pick<AgentInfo, 'name' | 'codexProfileName' | 'workerName'>): string {
+  if (workerName) return codexProfileName ? `${workerName} · ${codexProfileName}` : workerName;
   return codexProfileName && codexProfileName !== name ? `${codexProfileName} · ${name}` : name;
 }
 
@@ -339,6 +340,7 @@ export function matchesQuery(agent: AgentInfo, room: RoomInfo | undefined, accou
   const hay = normalizeSearch(
     [
       agent.name,
+      agent.workerName ?? '',
       agent.codexProfileName ?? '',
       roleLabel(agent),
       agent.title ?? '',

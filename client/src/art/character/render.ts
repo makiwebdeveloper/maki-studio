@@ -1106,6 +1106,7 @@ function drawTorso(dc: Dc): void {
         b.set(9 + lx, y + 2, ac.base);
         break;
     }
+    drawSafetyVest(dc);
     drawLanyard(dc);
     return;
   }
@@ -1203,7 +1204,21 @@ function drawTorso(dc: Dc): void {
       } else b.rect(9, y, 6, 1, ac.base);
       break;
   }
+  drawSafetyVest(dc);
   drawLanyard(dc);
+}
+
+function drawSafetyVest({ a, b, r }: Dc): void {
+  if (!a.safetyVest) return;
+  const y = 18 + r.ub;
+  const side = r.view === 'side';
+  const x = side ? 8 + r.lean : 7;
+  const w = side ? 7 : 10;
+  const color = a.safetyVest === 'lime' ? '#cce64a' : '#f88430';
+  b.rect(x, y + 1, w, 5, color);
+  b.rect(x + 1, y + 3, w - 2, 1, '#ebedef');
+  b.rect(x, y + 5, w, 1, shade(color, -0.22));
+  if (r.view === 'down') b.rect(x + 4, y + 1, 2, 5, '#39434f');
 }
 
 function drawLanyard(dc: Dc): void {
